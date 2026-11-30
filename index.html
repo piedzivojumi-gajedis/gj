@@ -1072,7 +1072,7 @@ async function ieladetPas() {
   if (!kluss) { $('#pasTab').className = 'ielade'; $('#pasTab').textContent = 'Ielādē…'; }
   try { await Promise.all([
     kesh('gjPasakumuSaraksts', [true], v => { pasDati = v; $('#pasTab').className = ''; pasZimet(); urlAtvert('pasakumi'); }),
-    kesh('gjRezervacijas', [], v => { pasRez = v; if (!$('#pasTab').classList.contains('ielade')) pasZimet(); })
+    kesh('gjRezervacijas', [], v => { pasRez = v; if (!$('#pasTab').classList.contains('ielade')) pasZimet(); }).catch(() => {}) // rezervāciju kļūda nebojā pasākumu sarakstu
   ]); }
   catch (x) { $('#pasTab').innerHTML = `<p class="zinja kl">${esc(x.message)}</p>`; }
 }
