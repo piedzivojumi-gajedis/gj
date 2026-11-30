@@ -20,6 +20,7 @@
   --mezs:var(--c-mezs); --mezs-gaiss:var(--c-mezs-1); --zals-tabula:#b6d7a8; --ugunskurs:var(--c-uguns); --ugunskurs-gaiss:var(--c-uguns-1);
   --toms:var(--c-ezers); --toms-gaiss:var(--c-ezers-1); --toms-tumss:var(--c-ezers-9);
   --markuss:var(--c-ogas); --markuss-gaiss:var(--c-ogas-1); --markuss-tumss:var(--c-ogas-9);
+  --rez:var(--c-ezers); --rez-gaiss:var(--c-ezers-1); --rez-tumss:var(--c-ezers-9);
   --nakts:#161616; --dzeltens:var(--c-zelts); --dzeltens-gaiss:var(--c-zelts-1);
   --virsma-hover:var(--c-smilts-1); --virsma-neitr:var(--c-smilts-3); --linija-viegla:var(--c-smilts-4); --teksts-2:var(--c-tinte-3);
   /* type */
@@ -227,6 +228,18 @@ table.tab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeri
 .pasLeg{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font:500 12.5px var(--f-ui);color:var(--pelēks);margin:0 0 var(--s2)}
 .pasLeg span{display:inline-flex;align-items:center;gap:6px}.pasLeg i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .pasLeg .tuv i{background:var(--dzeltens)}.pasLeg .tal i{background:var(--mezs)}.pasLeg .pag i{background:var(--c-smilts-6)}
+/* nākamais pasākums: tumši zaļš; rezervēts (nav apstiprināts): zils ar raustītu apmali */
+.nak1{background:var(--c-mezs-0);box-shadow:inset 0 0 0 1.5px var(--mezs)}.nak1:hover{background:var(--mezs-gaiss)}
+.pasR.nak1 .datkaste,.sakPasR.nak1 .datkaste,.pasLeg .nak i{background:var(--mezs);color:var(--balts)}.pasR.nak1 .datkaste span,.sakPasR.nak1 .datkaste span{color:var(--balts)}
+.pasLeg .tal i{background:var(--mezs-gaiss);box-shadow:inset 0 0 0 1px var(--mezs)}
+.rezR{background:var(--rez-gaiss)}.rezR:hover{background:var(--rez-gaiss);filter:brightness(.98)}
+.rezR .datkaste,.pasLeg .rz i{background:var(--balts);color:var(--rez-tumss);outline:1.5px dashed var(--rez);outline-offset:-1.5px}.rezR .datkaste span{color:var(--rez-tumss)}
+.c.nak{background:var(--mezs);color:var(--balts)}.c.rz{background:var(--balts);color:var(--rez-tumss);box-shadow:inset 0 0 0 1px var(--rez)}
+.kalD.rz{background:var(--rez-gaiss);color:var(--rez-tumss);outline:1.5px dashed var(--rez);outline-offset:-1.5px;cursor:pointer;transition:transform var(--t-atri) var(--ease)}.kalD.rz:active{transform:scale(.97)}
+.kalD.rz .kalN{color:var(--rez-tumss)}.pasLeg .kRz i{background:var(--rez-gaiss);outline:1.5px dashed var(--rez);outline-offset:-1.5px}
+.rekvR{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--linija)}.rekvR:first-child{border-top:0}
+.rekvR .etik{flex:0 0 160px}.rekvR .v{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.rekvL{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:var(--s2);align-items:center;margin-bottom:var(--s2)}
 .kalG{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s1)}.kalG h2{margin:0 var(--s2);min-width:0}.kalG [data-m="0"]{margin-left:auto}
 .kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:var(--s4)}
 .kalH{font:600 11.5px var(--f-ui);text-transform:uppercase;letter-spacing:.05em;color:var(--pelēks);text-align:center;padding:2px 0}
@@ -432,6 +445,7 @@ svg.liniju path.blav{opacity:.15}
   .sagP{flex:none;width:auto;min-width:220px;max-width:78vw;scroll-snap-align:start;border:1px solid var(--linija)}
   #sagSar{align-items:flex-start}#sagSar .pasMen{flex:none;align-self:stretch;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;justify-content:center;font-size:10.5px;letter-spacing:.08em}
   .pasR .kom{display:none}
+  .rekvR{flex-wrap:wrap}.rekvR .etik{flex:1 0 100%}.rekvL{grid-template-columns:minmax(0,1fr) auto}.rekvL input:first-child{grid-column:1/-1}
   .lauki2{grid-template-columns:1fr}.lauki2 dd{border-top:0;padding-top:0}
   .r2,.r3{grid-template-columns:1fr}.r4{grid-template-columns:1fr 1fr}.cip{font-size:24px}
   form .lauki{grid-template-columns:1fr}
@@ -495,6 +509,7 @@ svg.liniju path.blav{opacity:.15}
       <button data-s="vaditajiem"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2z"/></svg>Vadītājiem</button>
       <button data-s="finanses"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5A7 7 0 1 0 18 17.5"/><path d="M4 10h9"/><path d="M4 14h9"/></svg>Finanses</button>
       <button data-s="izaugsme"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>Gājēdis izaugsme</button>
+      <button data-s="rekviziti"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5 16.5a3.8 3.8 0 0 1 7 0"/><path d="M14.5 10h4"/><path d="M14.5 14h4"/></svg>Rekvizīti</button>
       <button data-s="rekini"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19l2.3-1.5 2.3 1.5 2.4-1.5 2.4 1.5 2.3-1.5 2.3 1.5v-19l-2.3 1.5-2.3-1.5-2.4 1.5L9.6 2.5 7.3 4z"/><path d="M9 9h6"/><path d="M9 13h6"/></svg>Rēķini<span class="skaits" id="nRek" hidden></span></button>
       <button data-s="epasti"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>E-pasti<span class="skaits" id="nEp" hidden></span></button>
       <button data-s="marketings"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2.5a1 1 0 0 0 1 1h2l5 4V5.5l-5 4H4a1 1 0 0 0-1 1.5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Mārketings</button>
@@ -526,13 +541,37 @@ svg.liniju path.blav{opacity:.15}
       </div>
     </section>
 
+    <!-- REKVIZĪTI -->
+    <section class="sad" id="s-rekviziti">
+      <div class="galva"><div><h1>Rekvizīti</h1><p>Gājēža rekvizīti rēķiniem, līgumiem un klientiem (tabula "AI_gajedis_programma dati", cilne Rekvizīti).</p></div><div class="rinda" style="margin:0"><button class="poga gaisa" id="rekvLab" onclick="rekvLabot()">Labot</button><button class="poga zala" id="rekvKop" onclick="rekvKopet(this)">Kopēt visus</button></div></div>
+      <div class="karte"><div id="rekvSar" class="ielade">Ielādē…</div></div>
+    </section>
+
     <!-- PASĀKUMI -->
     <section class="sad" id="s-pasakumi">
-      <div class="galva"><div><h1>Pasākumi</h1><p>Visi pasākumi vienuviet (tabula "AI_gajedis_programma dati", cilne Pasākumi) un kalendārs.</p></div><button class="poga zala" id="pasJauns" onclick="pasFormaRadit()">+ Jauns pasākums</button></div>
+      <div class="galva"><div><h1>Pasākumi</h1><p>Visi pasākumi vienuviet (tabula "AI_gajedis_programma dati", cilne Pasākumi) un kalendārs.</p></div><div class="rinda" style="margin:0"><button class="poga gaisa" id="rezJauns" onclick="rezAtvert()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="M12 13v4"/><path d="M10 15h4"/></svg>Rezervēt datumu</button><button class="poga zala" id="pasJauns" onclick="pasFormaRadit()">+ Jauns pasākums</button></div></div>
+      <div class="karte" id="rezForma" hidden style="margin-bottom:16px">
+        <h2 class="v3" id="rezV">Rezervēt datumu</h2>
+        <p class="mazs" style="margin:0 0 14px">Datums vēl nav apstiprināts: tas redzams zilā krāsā, bet tabulā un kalendārā vēl nenonāk. Kad klients apstiprina, spied "Apstiprināt".</p>
+        <form id="fRez" onsubmit="return rezSaglabat(event)">
+          <input type="hidden" name="id">
+          <div class="lauki">
+            <label>Datums<input type="date" name="datums" required></label>
+            <label>Klients (Uzņēmums, kontaktpersona)<input name="klients"></label>
+            <label>Kontakti<input name="kontakti"></label>
+            <label>Lokācija<input name="lokacija" list="vietas"></label>
+            <label>Cilvēku skaits<input name="skaits"></label>
+            <label class="pilns">Piezīme<textarea name="piezime" rows="2"></textarea></label>
+          </div>
+          <div class="rinda rezPogas"><button class="poga zala" id="rezPoga">Saglabāt rezervāciju</button><button type="button" class="poga" id="rezApst" onclick="rezApstiprinat()">Apstiprināt: izveidot pasākumu</button><button type="button" class="poga gaisa" id="rezDz" onclick="rezDzest()">Dzēst</button><button type="button" class="poga gaisa" onclick="$('#rezForma').hidden=true">Aizvērt</button></div>
+          <div class="zinja" id="rezZ"></div>
+        </form>
+      </div>
       <div class="karte" id="pasForma" hidden style="margin-bottom:16px">
         <h2 class="v3">Jauns pasākums</h2>
         <p class="mazs" style="margin:0 0 14px">Jauna rinda tabulā pēc datuma, un kalendārā "Gājēdis - klients" ar ielūgumiem Markusam, Gustavam un Tomam.</p>
         <form id="fPas" onsubmit="return pasSaglabat(event)">
+          <input type="hidden" name="rezId">
           <div class="lauki">
             <label>Datums<input type="date" name="datums" required></label>
             <label>Klients (Uzņēmums, kontaktpersona)<input name="klients" required></label>
@@ -547,7 +586,7 @@ svg.liniju path.blav{opacity:.15}
             <label class="pilns">Vēl ielūgt kalendārā (e-pasti, ja vajag)<input name="viesi"></label>
           </div>
           <datalist id="vietas"><option>Baldone</option><option>Garkalne</option><option>Raiskums</option><option>Ķegums</option><option>Līgatne</option><option>Garezeri - Jūra</option></datalist>
-          <div class="rinda"><button class="poga zala" id="pasPoga">Pievienot tabulā un kalendārā</button><button type="button" class="poga gaisa" onclick="$('#pasForma').hidden=true">Atcelt</button></div>
+          <div class="rinda"><button class="poga zala" id="pasPoga">Pievienot tabulā un kalendārā</button><button type="button" class="poga gaisa" onclick="$('#pasForma').hidden=true;$('#fPas').rezId.value=''">Atcelt</button></div>
           <div class="zinja" id="pasZ"></div>
         </form>
       </div>
@@ -822,7 +861,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 let gjKods = '';
 try { gjKods = localStorage.getItem('gjKods') || ''; } catch (e) {}
 // lasīšanas funkcijas; jebkurš cits izsaukums skaitās izmaiņa (rakstiNr), lai fona atjaunošana nepārraksta tikko atzīmēto
-const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
+const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjRezervacijas', 'gjRekviziti', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
 // rakstiGaida: cik izmaiņu vēl saglabājas; rakstiBeidz: kad pēdējā saglabājās (savas izmaiņas nepārzīmē sarakstu)
 let rakstiNr = 0, rakstiGaida = 0, rakstiBeidz = 0;
 const run = (fn, ...a) => {
@@ -854,7 +893,7 @@ const forma = f => Object.fromEntries(new FormData(f).entries());
 let ielad = {}, kluss = false;
 
 /* navigācija */
-const IEL = {janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
+const IEL = {rekviziti: ieladetRekv, janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
 /* katrai sadaļai sava saite (#sadala): var nosūtīt, un pārlādējot paliek tajā pašā sadaļā;
    atvērtam pasākumam #sadala/atslēga (Pasākumi, Vadītājiem), logs atveras, kad dati ielādēti */
 const GAS_VEST = !!(window.google && google.script && google.script.history);
@@ -938,16 +977,21 @@ async function ieladetSak(gatavi) {
 }
 function sakZimet(d) {
   sodienRadit();
-  const toms = LOMA.loma === 'toms', kav = d.neapmaksati.filter(r => r.kavets).length;
+  const toms = LOMA.loma === 'toms', kom = LOMA.loma === 'komanda', kav = d.neapmaksati.filter(r => r.kavets).length;
+  sakRez = d.rezervacijas || [];
   $('#sakCipari').innerHTML = [
     ['Pasākumi notikuši', d.notikusi ?? '–', 'pasakumi'],
     ['Vēl ieplānoti', d.ieplanoti ?? d.pasakumi.length, 'pasakumi'],
-    ['Neapmaksāti rēķini', d.neapmaksati.length + (kav ? ` <span class="c ne" style="vertical-align:middle">${kav} kavēti</span>` : ''), 'rekini'],
+    kom ? null : ['Neapmaksāti rēķini', d.neapmaksati.length + (kav ? ` <span class="c ne" style="vertical-align:middle">${kav} kavēti</span>` : ''), 'rekini'],
     ['Jānopērk', d.janoperk ?? '–', 'janoperk']
-  ].map(([e, c, uz]) => `<div class="karte" style="cursor:pointer" role="link" tabindex="0" onclick="iet('${uz}')" onkeydown="if(event.key==='Enter')iet('${uz}')"><div class="etik">${e}</div><div class="cip" style="margin-top:8px">${c}</div></div>`).join('');
+  ].filter(Boolean).map(([e, c, uz]) => `<div class="karte" style="cursor:pointer" role="link" tabindex="0" onclick="iet('${uz}')" onkeydown="if(event.key==='Enter')iet('${uz}')"><div class="etik">${e}</div><div class="cip" style="margin-top:8px">${c}</div></div>`).join('');
   janSkaits(d.janoperk);
   $('#nRek').hidden = !d.neapmaksati.length; $('#nRek').textContent = d.neapmaksati.length;
-  $('#sakPas').innerHTML = d.pasakumi.length ? d.pasakumi.map(p => `<li class="sakPasR" role="button" tabindex="0" data-a="${esc(p.atslega)}" aria-label="Atvērt: ${esc(p.klients)}">${datk(p)}<div style="min-width:0"><b>${esc(p.klients)}</b><div class="mazs">${esc(p.diena)}, ${kadPas(p.dienasLidz)} · ${esc(p.lokacija || 'vieta nav norādīta')} ${p.laiks ? '· ' + esc(p.laiks) : ''}${esc(izbrT(p))}</div><div class="cipsi">${stCip(p)}</div></div></li>`).join('') : '<li class="tukss">Tuvākajā laikā pasākumu nav.</li>';
+  // tuvākais augšā (un iezīmēts), rezervētie datumi starp tiem zilā krāsā
+  const sakS = d.pasakumi.concat(sakRez).sort((a, b) => a.iso.localeCompare(b.iso)).slice(0, 8), pirm = d.pasakumi[0];
+  $('#sakPas').innerHTML = sakS.length ? sakS.map(p => p.rez
+    ? `<li class="sakPasR rezR" role="button" tabindex="0" data-rez="${esc(p.id)}" aria-label="Rezervēts, nav apstiprināts: ${esc(p.klients)}">${datk(p)}<div style="min-width:0"><b>${esc(p.klients)}</b><div class="mazs">${esc(p.diena)}, ${kadPas(p.dienasLidz)}${p.lokacija ? ' · ' + esc(p.lokacija) : ''}</div><div class="cipsi"><span class="c rz">Rezervēts, nav apstiprināts</span></div></div></li>`
+    : `<li class="sakPasR${p === pirm ? ' nak1' : ''}" role="button" tabindex="0" data-a="${esc(p.atslega)}" aria-label="Atvērt: ${esc(p.klients)}">${datk(p)}<div style="min-width:0"><b>${esc(p.klients)}</b><div class="mazs">${esc(p.diena)}, ${kadPas(p.dienasLidz)} · ${esc(p.lokacija || 'vieta nav norādīta')} ${p.laiks ? '· ' + esc(p.laiks) : ''}${esc(izbrT(p))}</div><div class="cipsi">${p === pirm ? '<span class="c nak">Nākamais</span>' : ''}${stCip(p)}</div></div></li>`).join('') : '<li class="tukss">Tuvākajā laikā pasākumu nav.</li>';
   // izaugsmes darbi tam, kas ienācis
   $('#sakManiV').textContent = (toms ? 'Toma' : LOMA.nos === 'Markuss' ? 'Markusa' : LOMA.nos) + ' izaugsmes darbi';
   $('#sakManiK').hidden = !LOMA.sadalas.includes('izaugsme');
@@ -972,9 +1016,42 @@ async function darbsIgnoret(b) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ign]'); if (b) darbsIgnoret(b); });
 
+/* rekvizīti: skatā katrai rindai poga "Kopēt", "Labot" pārslēdz uz laukiem */
+let rekvDati = null, rekvLab = false;
+const IK_KOP = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg>';
+async function ieladetRekv() {
+  try { await kesh('gjRekviziti', [], v => { rekvDati = v; if (!rekvLab) rekvZimet(); }); }
+  catch (x) { $('#rekvSar').className = ''; $('#rekvSar').innerHTML = `<p class="zinja kl" style="display:block">${esc(x.message)}</p>`; }
+}
+function rekvZimet() {
+  rekvLab = false; $('#rekvLab').hidden = $('#rekvKop').hidden = false;
+  const l = rekvDati.lauki; $('#rekvSar').className = '';
+  $('#rekvSar').innerHTML = l.length ? l.map(([n, v], i) => `<div class="rekvR"><span class="etik">${esc(n)}</span><span class="v">${esc(v) || '<span class="mazs">nav ierakstīts</span>'}</span>${v ? `<button type="button" class="poga gaisa maza" data-k="${i}" aria-label="Kopēt: ${esc(n)}">${IK_KOP}<span class="ikT">Kopēt</span></button>` : ''}</div>`).join('') : '<p class="tukss">Rekvizītu vēl nav. Spied "Labot".</p>';
+  $('#rekvSar').querySelectorAll('[data-k]').forEach(b => b.onclick = () => kopet(b, l[+b.dataset.k][1]));
+}
+async function kopet(b, t) {
+  const v = b.innerHTML;
+  try { await navigator.clipboard.writeText(t); b.innerHTML = IK_KOP + '<span class="ikT">Nokopēts</span>'; setTimeout(() => { if (b.isConnected) b.innerHTML = v; }, 1800); }
+  catch (x) { alertZ('Neizdevās nokopēt. Iezīmē tekstu un nokopē ar roku.'); }
+}
+function rekvKopet(b) { if (rekvDati) kopet(b, rekvDati.lauki.filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n')); }
+function rekvLabot() {
+  if (!rekvDati) return;
+  rekvLab = true; $('#rekvLab').hidden = $('#rekvKop').hidden = true;
+  const r = ([n, v]) => `<div class="rekvL"><input value="${esc(n)}" aria-label="Lauka nosaukums" placeholder="Lauks"><input value="${esc(v)}" aria-label="Vērtība" placeholder="Vērtība"><button type="button" class="poga gaisa maza" aria-label="Noņemt lauku" onclick="this.parentNode.remove()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button></div>`;
+  $('#rekvSar').innerHTML = `<div id="rekvL">${rekvDati.lauki.map(r).join('')}</div>
+    <div class="rinda"><button type="button" class="poga gaisa" id="rekvPlus">+ Lauks</button><button type="button" class="poga zala" id="rekvSagl">Saglabāt</button><button type="button" class="poga gaisa" onclick="rekvZimet()">Atcelt</button></div><div class="zinja" id="rekvZ"></div>`;
+  $('#rekvPlus').onclick = () => { $('#rekvL').insertAdjacentHTML('beforeend', r(['', ''])); $('#rekvL').lastElementChild.querySelector('input').focus(); };
+  $('#rekvSagl').onclick = async () => {
+    const b = $('#rekvSagl'); b.disabled = true;
+    const lauki = [...document.querySelectorAll('#rekvL .rekvL')].map(d => [...d.querySelectorAll('input')].map(i => i.value.trim())).filter(x => x[0]);
+    try { rekvDati = await run('gjRekvizitiSaglabat', lauki); rekvZimet(); } catch (x) { zinja('#rekvZ', esc(x.message), 'kl'); b.disabled = false; }
+  };
+}
+
 /* pasākumi */
 function pasFormaRadit(d) {
-  $('#pasForma').hidden = false; $('#pasZ').className = 'zinja';
+  $('#pasForma').hidden = false; $('#pasZ').className = 'zinja'; $('#fPas').rezId.value = (d && d.rezId) || '';
   if (d) Object.entries(d).forEach(([k, v]) => { const i = $('#fPas [name=' + k + ']'); if (i && v) i.value = v; });
   $('#pasForma').scrollIntoView({behavior: 'smooth'});
 }
@@ -983,34 +1060,76 @@ async function pasSaglabat(e) {
   try {
     const r = await run('gjPievienotPasakumu', forma(e.target));
     zinja('#pasZ', `Gatavs: Nr. ${r.nr}, rinda ${r.rinda}, kalendārā ielūgumi nosūtīti. <a href="${r.saite}" target="_blank">Atvērt tabulā ↗</a>`);
-    e.target.reset(); ieladetPas(); delete ielad.sagatavosanas;
+    const bijaRez = e.target.rezId.value; e.target.reset(); e.target.rezId.value = ''; ieladetPas(); delete ielad.sagatavosanas;
+    if (bijaRez && LOMA.sadalas.includes('sakums')) ieladetSak();
   } catch (x) { zinja('#pasZ', esc(x.message), 'kl'); }
   b.disabled = false; return false;
 }
 /* pasākumi pa mēnešiem: pēc noklusējuma tikai nākamie, vecie ar "Rādīt visus" */
-let pasDati = [], pasFiltrs = 'nak';
+let pasDati = [], pasRez = [], sakRez = [], pasFiltrs = 'nak';
 const MEN = ['Janvāris', 'Februāris', 'Marts', 'Aprīlis', 'Maijs', 'Jūnijs', 'Jūlijs', 'Augusts', 'Septembris', 'Oktobris', 'Novembris', 'Decembris'];
 async function ieladetPas() {
   if (!kluss) { $('#pasTab').className = 'ielade'; $('#pasTab').textContent = 'Ielādē…'; }
-  try { await kesh('gjPasakumuSaraksts', [true], v => { pasDati = v; $('#pasTab').className = ''; pasZimet(); urlAtvert('pasakumi'); }); }
+  try { await Promise.all([
+    kesh('gjPasakumuSaraksts', [true], v => { pasDati = v; $('#pasTab').className = ''; pasZimet(); urlAtvert('pasakumi'); }),
+    kesh('gjRezervacijas', [], v => { pasRez = v; if (!$('#pasTab').classList.contains('ielade')) pasZimet(); })
+  ]); }
   catch (x) { $('#pasTab').innerHTML = `<p class="zinja kl">${esc(x.message)}</p>`; }
 }
 document.querySelectorAll('#pasFiltrs button').forEach(b => b.onclick = () => { pasFiltrs = b.dataset.f; document.querySelectorAll('#pasFiltrs button').forEach(x => x.classList.toggle('ak', x === b)); pasZimet(); });
 const PAS_TUV = 14; // tuvākie = nākamās 14 dienas
 const pasLaiks = x => x.dienasLidz < 0 ? 'pag' : x.dienasLidz <= PAS_TUV ? 'tuv' : 'tal';
+// rezervēts datums (nav apstiprināts): zils, ar raustītu apmali
+const rezRinda = x => `<button class="pasR rezR" data-r="${esc(x.id)}">${datk(x)}<span class="tx"><b>${esc(x.klients)}</b><span class="mazs" style="display:block">${esc(x.datums)}, ${esc(x.diena)}, ${kadPas(x.dienasLidz)}</span><span class="cipsi" style="margin-top:4px"><span class="c rz">Rezervēts, nav apstiprināts</span></span></span><span class="pasMeta"><span>${x.skaits ? esc(x.skaits) + ' dalībn.' : ''}</span><span class="mazs">${esc(x.lokacija || '')}</span></span></button>`;
 function pasZimet() {
   $('#pasMekl').hidden = pasFiltrs === 'kal';
   if (pasFiltrs === 'kal') return pasKal();
   const q = $('#pasMekl').value.trim().toLowerCase();
-  const s = pasDati.filter(x => (pasFiltrs === 'visi' || x.dienasLidz >= 0) && (!q || [x.klients, x.lokacija, x.kontakti, x.datums].join(' ').toLowerCase().includes(q)));
-  const pag = pasDati.filter(x => x.dienasLidz < 0).length;
+  const s = pasDati.concat(pasRez).filter(x => (pasFiltrs === 'visi' || x.dienasLidz >= 0) && (!q || [x.klients, x.lokacija, x.kontakti, x.datums, x.piezime].join(' ').toLowerCase().includes(q)));
+  const pag = pasDati.filter(x => x.dienasLidz < 0).length, pirm = pasDati.find(x => x.dienasLidz >= 0);
   if (!s.length) { $('#pasTab').innerHTML = `<p class="tukss">${q ? 'Nekas nav atrasts.' : 'Nākamo pasākumu nav.'}${pasFiltrs === 'nak' && pag ? ' <a href="#" onclick="$(\'#pasFiltrs [data-f=visi]\').click();return false">Rādīt visus</a>' : ''}</p>`; return; }
-  // jaunākie (vēlākais datums) vienmēr augšā
-  const grupas = {}, leg = `<div class="pasLeg" aria-label="Krāsas"><span class="tuv"><i></i>Tuvākie (${PAS_TUV} d.)</span><span class="tal"><i></i>Tālākie</span>${pasFiltrs === 'visi' ? '<span class="pag"><i></i>Jau bijuši</span>' : ''}</div>`;
-  s.slice().sort((a, b) => b.iso.localeCompare(a.iso)).forEach(x => (grupas[x.iso.slice(0, 7)] = grupas[x.iso.slice(0, 7)] || []).push(x));
-  $('#pasTab').innerHTML = leg + Object.entries(grupas).map(([m, xs]) => `<div class="pasMen">${MEN[+m.slice(5) - 1]} ${m.slice(0, 4)}<span style="text-transform:none;letter-spacing:0;font-weight:500">· ${xs.length} ${xs.length === 1 ? 'pasākums' : 'pasākumi'}</span></div>` + xs.map(x => `<button class="pasR ${pasLaiks(x)}" data-i="${pasDati.indexOf(x)}">${datk(x)}<span class="tx"><b>${esc(x.klients)}</b><span class="mazs" style="display:block">${esc(x.datums)}, ${esc(x.diena)}, ${kadPas(x.dienasLidz)}${x.laiks ? ' · sākums ' + esc(x.laiks) : ''}${esc(izbrT(x))}</span></span><span class="pasMeta"><span>${x.skaits ? esc(x.skaits) + ' dalībn.' : '<span class="mazs">skaits nav</span>'}</span><span class="mazs">${esc(x.lokacija || 'vieta nav norādīta')}</span></span></button>`).join('')).join('')
+  // tuvākais pasākums vienmēr augšā; jau bijušie zem tiem (jaunākais augšā)
+  const grupas = new Map(), leg = `<div class="pasLeg" aria-label="Krāsas"><span class="nak"><i></i>Nākamais</span><span class="tuv"><i></i>Tuvākie (${PAS_TUV} d.)</span><span class="tal"><i></i>Tālākie</span><span class="rz"><i></i>Rezervēts, nav apstiprināts</span>${pasFiltrs === 'visi' ? '<span class="pag"><i></i>Jau bijuši</span>' : ''}</div>`;
+  const kartots = s.filter(x => x.dienasLidz >= 0).sort((a, b) => a.iso.localeCompare(b.iso)).concat(s.filter(x => x.dienasLidz < 0).sort((a, b) => b.iso.localeCompare(a.iso)));
+  kartots.forEach(x => { const k = (x.dienasLidz < 0 ? 'p' : 'n') + x.iso.slice(0, 7); if (!grupas.has(k)) grupas.set(k, []); grupas.get(k).push(x); });
+  $('#pasTab').innerHTML = leg + [...grupas].map(([k, xs]) => { const m = k.slice(1), n = xs.filter(x => !x.rez).length, r = xs.length - n;
+    return `<div class="pasMen">${MEN[+m.slice(5) - 1]} ${m.slice(0, 4)}${k[0] === 'p' && grupas.has('n' + m) ? ' · jau bijuši' : ''}<span style="text-transform:none;letter-spacing:0;font-weight:500">· ${n ? n + ' ' + (n === 1 ? 'pasākums' : 'pasākumi') : ''}${n && r ? ', ' : ''}${r ? r + ' rezervēti' : ''}</span></div>` + xs.map(x => x.rez ? rezRinda(x) : `<button class="pasR ${pasLaiks(x)}${x === pirm ? ' nak1' : ''}" data-i="${pasDati.indexOf(x)}">${datk(x)}<span class="tx"><b>${esc(x.klients)}</b><span class="mazs" style="display:block">${esc(x.datums)}, ${esc(x.diena)}, ${kadPas(x.dienasLidz)}${x.laiks ? ' · sākums ' + esc(x.laiks) : ''}${esc(izbrT(x))}</span>${x === pirm ? '<span class="cipsi" style="margin-top:4px"><span class="c nak">Nākamais</span></span>' : ''}</span><span class="pasMeta"><span>${x.skaits ? esc(x.skaits) + ' dalībn.' : '<span class="mazs">skaits nav</span>'}</span><span class="mazs">${esc(x.lokacija || 'vieta nav norādīta')}</span></span></button>`).join(''); }).join('')
     + (pasFiltrs === 'nak' && pag ? `<p class="mazs" style="text-align:center;margin:16px 0 0">${pag} pagājušie pasākumi paslēpti. <a href="#" onclick="$('#pasFiltrs [data-f=visi]').click();return false">Rādīt visus</a></p>` : '');
-  $('#pasTab').querySelectorAll('.pasR').forEach(b => b.onclick = () => pasAtvert(pasDati[+b.dataset.i]));
+  pasKlik();
+}
+function pasKlik() {
+  $('#pasTab').querySelectorAll('.pasR[data-i]').forEach(b => b.onclick = () => pasAtvert(pasDati[+b.dataset.i]));
+  $('#pasTab').querySelectorAll('.pasR[data-r]').forEach(b => b.onclick = () => rezAtvert(pasRez.find(x => x.id === b.dataset.r)));
+}
+/* rezervācijas: neapstiprināts datums; "Apstiprināt" atver jauna pasākuma formu, un pēc pievienošanas rezervācija pazūd */
+function rezAtvert(x) {
+  const f = $('#fRez'), F = f.elements, kom = LOMA.loma === 'komanda'; f.reset(); F.id.value = '';
+  if (x) ['id', 'klients', 'kontakti', 'lokacija', 'skaits', 'piezime'].forEach(k => F[k].value = x[k] || ''), F.datums.value = x.iso;
+  $('#rezV').textContent = x ? 'Rezervēts datums (nav apstiprināts)' : 'Rezervēt datumu';
+  f.querySelectorAll('input,textarea').forEach(i => i.disabled = kom);
+  $('#rezPoga').hidden = kom; $('#rezApst').hidden = $('#rezDz').hidden = kom || !x;
+  $('#rezZ').className = 'zinja'; $('#pasForma').hidden = true; $('#rezForma').hidden = false;
+  $('#rezForma').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+async function rezPec() { await ieladetPas(); if (LOMA.sadalas.includes('sakums')) ieladetSak(); }
+async function rezSaglabat(e) {
+  e.preventDefault(); const b = $('#rezPoga'); b.disabled = true;
+  try { await run('gjRezervacijaSaglabat', forma(e.target)); $('#rezForma').hidden = true; rezPec(); }
+  catch (x) { zinja('#rezZ', esc(x.message), 'kl'); }
+  b.disabled = false; return false;
+}
+async function rezDzest() {
+  const id = $('#fRez').elements.id.value; if (!id) return;
+  $('#rezDz').disabled = true;
+  try { await run('gjRezervacijaDzest', id); $('#rezForma').hidden = true; pasRez = pasRez.filter(x => x.id !== id); pasZimet(); rezPec(); }
+  catch (x) { zinja('#rezZ', esc(x.message), 'kl'); }
+  $('#rezDz').disabled = false;
+}
+function rezApstiprinat() {
+  const d = forma($('#fRez'));
+  $('#rezForma').hidden = true; $('#fPas').reset();
+  pasFormaRadit({rezId: d.id, datums: d.datums, klients: d.klients === 'Rezervēts' ? '' : d.klients, kontakti: d.kontakti, lokacija: d.lokacija, skaits: d.skaits, papildus: d.piezime});
+  zinja('#pasZ', 'Papildini laukus un spied "Pievienot tabulā un kalendārā". Rezervācija pēc tam pazudīs.', 'info');
 }
 /* kalendārs: mēnesis pa dienām, redzams, kuras dienas aizņemtas un kuras brīvas */
 let pasKalMen = '';
@@ -1018,29 +1137,31 @@ function pasKal() {
   const sod = new Date().toLocaleDateString('sv-SE');
   if (!pasKalMen) pasKalMen = sod.slice(0, 7);
   const [g, m] = pasKalMen.split('-').map(Number), dienas = new Date(g, m, 0).getDate(), nobide = (new Date(g, m - 1, 1).getDay() + 6) % 7;
-  const pecD = {}; pasDati.forEach(x => { if (x.iso && x.iso.startsWith(pasKalMen)) (pecD[x.iso] = pecD[x.iso] || []).push(x); });
-  const iso = d => `${pasKalMen}-${String(d).padStart(2, '0')}`, men = Object.values(pecD).flat();
+  const pecD = {}, rezD = {}; pasDati.forEach(x => { if (x.iso && x.iso.startsWith(pasKalMen)) (pecD[x.iso] = pecD[x.iso] || []).push(x); });
+  pasRez.forEach(x => { if (x.iso.startsWith(pasKalMen)) (rezD[x.iso] = rezD[x.iso] || []).push(x); });
+  const iso = d => `${pasKalMen}-${String(d).padStart(2, '0')}`, men = Object.values(pecD).flat(), menR = Object.values(rezD).flat();
   let h = '';
   for (let i = 0; i < nobide; i++) h += '<span class="kalD tuks" aria-hidden="true"></span>';
   for (let d = 1; d <= dienas; d++) {
-    const k = iso(d), xs = pecD[k] || [], bijis = k < sod, nedB = (nobide + d - 1) % 7 > 4;
-    const kl = ['kalD', xs.length ? 'ir' : 'brivs', bijis ? 'bij' : '', k === sod ? 'sod' : '', nedB ? 'ned' : ''].filter(Boolean).join(' ');
-    h += xs.length
-      ? `<button class="${kl}" data-d="${k}" aria-label="${d}. ${MEN[m - 1].toLowerCase()}: ${esc(xs.map(x => x.klients).join(', '))}"><b>${d}</b>${xs.map(x => `<span class="kalN">${esc(x.klients)}</span>`).join('')}${xs.length > 1 ? `<span class="kalSk">${xs.length}</span>` : ''}</button>`
+    const k = iso(d), xs = pecD[k] || [], rz = rezD[k] || [], bijis = k < sod, nedB = (nobide + d - 1) % 7 > 4;
+    const kl = ['kalD', xs.length ? 'ir' : rz.length ? 'rz' : 'brivs', bijis ? 'bij' : '', k === sod ? 'sod' : '', nedB ? 'ned' : ''].filter(Boolean).join(' ');
+    const vs = xs.concat(rz);
+    h += vs.length
+      ? `<button class="${kl}" data-d="${k}" aria-label="${d}. ${MEN[m - 1].toLowerCase()}: ${esc(vs.map(x => x.klients + (x.rez ? ' (rezervēts)' : '')).join(', '))}"><b>${d}</b>${vs.map(x => `<span class="kalN">${esc(x.klients)}</span>`).join('')}${vs.length > 1 ? `<span class="kalSk">${vs.length}</span>` : ''}</button>`
       : `<span class="${kl}"><b>${d}</b></span>`;
   }
-  const brivas = dienas - Object.keys(pecD).length, brivasSes = [...Array(dienas)].filter((_, i) => (nobide + i) % 7 === 5 && !pecD[iso(i + 1)]).length;
+  const brivas = dienas - new Set(Object.keys(pecD).concat(Object.keys(rezD))).size, brivasSes = [...Array(dienas)].filter((_, i) => (nobide + i) % 7 === 5 && !pecD[iso(i + 1)] && !rezD[iso(i + 1)]).length;
   $('#pasTab').innerHTML = `<div class="kalG"><button class="poga gaisa maza" data-m="-1" aria-label="Iepriekšējais mēnesis"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h2 class="v3">${MEN[m - 1]} ${g}</h2><button class="poga gaisa maza" data-m="1" aria-label="Nākamais mēnesis"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${pasKalMen !== sod.slice(0, 7) ? '<button class="poga gaisa maza" data-m="0">Šodien</button>' : ''}</div>
-    <p class="mazs" style="margin:0 0 var(--s3)">${men.length} ${men.length === 1 ? 'pasākums' : 'pasākumi'} · ${brivas} brīvas dienas · brīvas sestdienas: ${brivasSes}</p>
-    <div class="pasLeg"><span class="kIr"><i></i>Ir pasākums</span><span class="kBr"><i></i>Brīvs</span><span class="kSod"><i></i>Šodien</span></div>
+    <p class="mazs" style="margin:0 0 var(--s3)">${men.length} ${men.length === 1 ? 'pasākums' : 'pasākumi'}${menR.length ? ` · ${menR.length} rezervēti` : ''} · ${brivas} brīvas dienas · brīvas sestdienas: ${brivasSes}</p>
+    <div class="pasLeg"><span class="kIr"><i></i>Ir pasākums</span><span class="kRz"><i></i>Rezervēts</span><span class="kBr"><i></i>Brīvs</span><span class="kSod"><i></i>Šodien</span></div>
     <div class="kal">${['P', 'O', 'T', 'C', 'Pk', 'S', 'Sv'].map(x => `<span class="kalH">${x}</span>`).join('')}${h}</div>
-    ${men.length ? '<div class="pasMen">Šajā mēnesī</div>' + men.sort((a, b) => a.iso.localeCompare(b.iso)).map(x => `<button class="pasR ${pasLaiks(x)}" data-i="${pasDati.indexOf(x)}">${datk(x)}<span class="tx"><b>${esc(x.klients)}</b><span class="mazs" style="display:block">${esc(x.diena)}${x.lokacija ? ' · ' + esc(x.lokacija) : ''}${x.laiks ? ' · ' + esc(x.laiks) : ''}${x.skaits ? ' · ' + esc(x.skaits) + ' cilv.' : ''}</span></span></button>`).join('') : '<p class="tukss">Šajā mēnesī pasākumu nav.</p>'}`;
+    ${men.length + menR.length ? '<div class="pasMen">Šajā mēnesī</div>' + men.concat(menR).sort((a, b) => a.iso.localeCompare(b.iso)).map(x => x.rez ? rezRinda(x) : `<button class="pasR ${pasLaiks(x)}" data-i="${pasDati.indexOf(x)}">${datk(x)}<span class="tx"><b>${esc(x.klients)}</b><span class="mazs" style="display:block">${esc(x.diena)}${x.lokacija ? ' · ' + esc(x.lokacija) : ''}${x.laiks ? ' · ' + esc(x.laiks) : ''}${x.skaits ? ' · ' + esc(x.skaits) + ' cilv.' : ''}</span></span></button>`).join('') : '<p class="tukss">Šajā mēnesī pasākumu nav.</p>'}`;
   $('#pasTab').querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
     const n = +b.dataset.m, x = new Date(g, m - 1 + n, 1);
     pasKalMen = n ? `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}` : sod.slice(0, 7); pasKal();
   });
-  $('#pasTab').querySelectorAll('.kalD[data-d]').forEach(b => b.onclick = () => pasAtvert(pecD[b.dataset.d][0]));
-  $('#pasTab').querySelectorAll('.pasR').forEach(b => b.onclick = () => pasAtvert(pasDati[+b.dataset.i]));
+  $('#pasTab').querySelectorAll('.kalD[data-d]').forEach(b => b.onclick = () => pecD[b.dataset.d] ? pasAtvert(pecD[b.dataset.d][0]) : rezAtvert(rezD[b.dataset.d][0]));
+  pasKlik();
 }
 /* pasākuma kartīte: viss par pasākumu vienuviet; teksts ar "Saglabāt", atzīmes un komentāri saglabājas uzreiz */
 const PAS_ATZ = [
@@ -1063,8 +1184,9 @@ async function sakPasAtvert(a) {
   if (!pasDati.some(x => x.atslega === a)) try { pasDati = await run('gjPasakumuSaraksts', true); } catch (k) { return alertZ(k.message); }
   const x = pasDati.find(y => y.atslega === a); if (x) pasAtvert(x);
 }
-$('#sakPas').addEventListener('click', e => { const li = e.target.closest('.sakPasR'); if (li && !e.target.closest('a,button')) sakPasAtvert(li.dataset.a); });
-$('#sakPas').addEventListener('keydown', e => { const li = e.target.closest('.sakPasR'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sakPasAtvert(li.dataset.a); } });
+const sakAtv = li => { if (li.dataset.rez) { const x = pasRez.concat(sakRez).find(y => y.id === li.dataset.rez); if (x) { iet('pasakumi'); rezAtvert(x); } } else sakPasAtvert(li.dataset.a); };
+$('#sakPas').addEventListener('click', e => { const li = e.target.closest('.sakPasR'); if (li && !e.target.closest('a,button')) sakAtv(li); });
+$('#sakPas').addEventListener('keydown', e => { const li = e.target.closest('.sakPasR'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sakAtv(li); } });
 function pasAtvert(x) {
   const d = document.createElement('div'), kv = k => { const c = (x.kol || [])[k - 1]; return c ? String(c[1] ?? '') : ''; };
   const kom = (x.komandaL || x.komanda.map(v => ({vards: v, loma: ''}))).map(c => ({...c}));
@@ -2443,7 +2565,7 @@ function saktUI(L) {
   $('#splash').hidden = true;
   document.querySelector('.app').hidden = false;
   document.querySelectorAll('#nav button').forEach(b => b.hidden = !LOMA.sadalas.includes(b.dataset.s));
-  $('#pasJauns').hidden = LOMA.loma === 'komanda';
+  $('#pasJauns').hidden = $('#rezJauns').hidden = LOMA.loma === 'komanda';
   const toms = LOMA.loma === 'toms';
   document.querySelectorAll('.catpoga,.augsaCats,#cats,.tomam').forEach(e => e.hidden = !toms);
   document.body.classList.toggle('lasit', LOMA.loma === 'komanda');
