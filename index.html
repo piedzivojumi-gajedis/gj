@@ -237,6 +237,7 @@ table.tab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeri
 .c.nak{background:var(--mezs);color:var(--balts)}.c.rz{background:var(--balts);color:var(--rez-tumss);box-shadow:inset 0 0 0 1px var(--rez)}
 .kalD.rz{background:var(--rez-gaiss);color:var(--rez-tumss);outline:1.5px dashed var(--rez);outline-offset:-1.5px;cursor:pointer;transition:transform var(--t-atri) var(--ease)}.kalD.rz:active{transform:scale(.97)}
 .kalD.rz .kalN{color:var(--rez-tumss)}.pasLeg .kRz i{background:var(--rez-gaiss);outline:1.5px dashed var(--rez);outline-offset:-1.5px}
+.rekvBloks{display:grid;gap:6px;padding:var(--s3) var(--s4);background:var(--virsma-hover);border:1px solid var(--linija);border-radius:var(--r-m);user-select:text;overflow-wrap:anywhere;line-height:1.5}
 .rekvR{display:flex;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1px solid var(--linija)}.rekvR:first-child{border-top:0}
 .rekvR .etik{flex:0 0 160px}.rekvR .v{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
 .rekvL{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:var(--s2);align-items:center;margin-bottom:var(--s2)}
@@ -543,7 +544,7 @@ svg.liniju path.blav{opacity:.15}
 
     <!-- REKVIZĪTI -->
     <section class="sad" id="s-rekviziti">
-      <div class="galva"><div><h1>Rekvizīti</h1><p>Gājēža rekvizīti rēķiniem, līgumiem un klientiem (tabula "AI_gajedis_programma dati", cilne Rekvizīti).</p></div><div class="rinda" style="margin:0"><button class="poga gaisa" id="rekvLab" onclick="rekvLabot()">Labot</button><button class="poga zala" id="rekvKop" onclick="rekvKopet(this)">Kopēt visus</button></div></div>
+      <div class="galva"><div><h1>Rekvizīti</h1><p>Gājēža rekvizīti rēķiniem, līgumiem un klientiem (tabula "AI_gajedis_programma dati", cilne Rekvizīti).</p></div><div class="rinda" style="margin:0"><button class="poga gaisa" id="rekvLab" onclick="rekvLabot()">Labot</button></div></div>
       <div class="karte"><div id="rekvSar" class="ielade">Ielādē…</div></div>
     </section>
 
@@ -1016,7 +1017,7 @@ async function darbsIgnoret(b) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ign]'); if (b) darbsIgnoret(b); });
 
-/* rekvizīti: skatā katrai rindai poga "Kopēt", "Labot" pārslēdz uz laukiem */
+/* rekvizīti: visi kopā vienā blokā ar pogu "Kopēt visus", "Labot" pārslēdz uz laukiem */
 let rekvDati = null, rekvLab = false;
 const IK_KOP = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg>';
 async function ieladetRekv() {
@@ -1024,20 +1025,21 @@ async function ieladetRekv() {
   catch (x) { $('#rekvSar').className = ''; $('#rekvSar').innerHTML = `<p class="zinja kl" style="display:block">${esc(x.message)}</p>`; }
 }
 function rekvZimet() {
-  rekvLab = false; $('#rekvLab').hidden = $('#rekvKop').hidden = false;
+  rekvLab = false; $('#rekvLab').hidden = false;
   const l = rekvDati.lauki; $('#rekvSar').className = '';
-  $('#rekvSar').innerHTML = l.length ? l.map(([n, v], i) => `<div class="rekvR"><span class="etik">${esc(n)}</span><span class="v">${esc(v) || '<span class="mazs">nav ierakstīts</span>'}</span>${v ? `<button type="button" class="poga gaisa maza" data-k="${i}" aria-label="Kopēt: ${esc(n)}">${IK_KOP}<span class="ikT">Kopēt</span></button>` : ''}</div>`).join('') : '<p class="tukss">Rekvizītu vēl nav. Spied "Labot".</p>';
-  $('#rekvSar').querySelectorAll('[data-k]').forEach(b => b.onclick = () => kopet(b, l[+b.dataset.k][1]));
+  const t = rekvTeksts();
+  $('#rekvSar').innerHTML = t ? `<div class="rekvBloks">${t.split('\n').map(r => { const i = r.indexOf(': '); return `<div><span class="mazs">${esc(r.slice(0, i))}:</span> <b>${esc(r.slice(i + 2))}</b></div>`; }).join('')}</div><div class="rinda" style="margin:var(--s3) 0 0"><button type="button" class="poga zala" id="rekvKop2">${IK_KOP}<span class="ikT">Kopēt visus</span></button></div>` : '<p class="tukss">Rekvizītu vēl nav. Spied "Labot".</p>';
+  if (t) $('#rekvKop2').onclick = e => kopet(e.currentTarget, t);
 }
 async function kopet(b, t) {
   const v = b.innerHTML;
   try { await navigator.clipboard.writeText(t); b.innerHTML = IK_KOP + '<span class="ikT">Nokopēts</span>'; setTimeout(() => { if (b.isConnected) b.innerHTML = v; }, 1800); }
   catch (x) { alertZ('Neizdevās nokopēt. Iezīmē tekstu un nokopē ar roku.'); }
 }
-function rekvKopet(b) { if (rekvDati) kopet(b, rekvDati.lauki.filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n')); }
+const rekvTeksts = () => rekvDati.lauki.filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n');
 function rekvLabot() {
   if (!rekvDati) return;
-  rekvLab = true; $('#rekvLab').hidden = $('#rekvKop').hidden = true;
+  rekvLab = true; $('#rekvLab').hidden = true;
   const r = ([n, v]) => `<div class="rekvL"><input value="${esc(n)}" aria-label="Lauka nosaukums" placeholder="Lauks"><input value="${esc(v)}" aria-label="Vērtība" placeholder="Vērtība"><button type="button" class="poga gaisa maza" aria-label="Noņemt lauku" onclick="this.parentNode.remove()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button></div>`;
   $('#rekvSar').innerHTML = `<div id="rekvL">${rekvDati.lauki.map(r).join('')}</div>
     <div class="rinda"><button type="button" class="poga gaisa" id="rekvPlus">+ Lauks</button><button type="button" class="poga zala" id="rekvSagl">Saglabāt</button><button type="button" class="poga gaisa" onclick="rekvZimet()">Atcelt</button></div><div class="zinja" id="rekvZ"></div>`;
