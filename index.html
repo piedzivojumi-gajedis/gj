@@ -412,6 +412,17 @@ svg.liniju path.blav{opacity:.15}
 /* telefons un planšete: augšējā josla + izvēlne aiz burgera */
 .augsa,.aizsegs{display:none}
 .apm,.tabWrap{overflow-x:auto}
+.apmTabs{margin:-6px 0 var(--s4)}
+.socTikli{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.socGalva .ik,.socIer .ik{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.socGalva{display:flex;align-items:center;gap:10px;margin-bottom:var(--s3)}.socGalva .ik{width:22px;height:22px}.socGalva h2{margin:0}.socGalva .mazs{margin-left:auto;overflow-wrap:anywhere}
+.socIzm{font:600 13px var(--f-ui);margin-top:6px;color:var(--pelēks)}.socIzm .aug{color:var(--mezs)}.socIzm .krit{color:var(--c-uguns-9)}
+.socRad{display:grid;grid-template-columns:1fr auto;gap:6px var(--s3);margin:var(--s4) 0 0;font-size:14px}.socRad dt{color:var(--pelēks)}.socRad dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.socIer{list-style:none;margin:0;padding:0}.socIer li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--linija-viegla)}.socIer li:last-child{border-bottom:0}
+.socIer .bild{width:56px;height:56px;border-radius:var(--r-s);background:var(--virsma-neitr) center/cover no-repeat;display:grid;place-items:center}.socIer .bild .ik{width:20px;height:20px;color:var(--pelēks)}
+.socIer .teksts{margin:2px 0 6px;font-size:14px;overflow-wrap:anywhere}.socIer .cipi{display:flex;flex-wrap:wrap;gap:6px}
+.socForma{display:grid;gap:var(--s3);max-width:560px}.socForma textarea{min-height:80px}
+.socTt{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:flex-end;margin-top:var(--s3)}.socTt input{width:140px}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
   .augsa{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);color:var(--teksts);border-bottom:1px solid var(--linija);padding:var(--s2) 10px;padding-top:max(8px,env(safe-area-inset-top));margin:-18px -14px 18px}
@@ -759,9 +770,11 @@ svg.liniju path.blav{opacity:.15}
     <!-- APMEKLĒJUMS -->
     <section class="sad" id="s-apmeklejums">
       <div class="galva"><div><h1>Apmeklējums</h1><p id="apmDat">gajedis.lv apmeklētāji no Google Analytics un Search Console. Katru pirmdienu 8:00 programma pati savelk pagājušo nedēļu un atsūta to arī e-pastā.</p></div>
-        <div class="rinda"><button class="poga gaisa" id="apmSut" onclick="apmSutit()">Sūtīt uz e-pastu</button><button class="poga" id="apmPoga" onclick="ieladetApm(true)">Atjaunot tagad</button></div></div>
+        <div class="rinda"><button class="poga gaisa" id="apmSut" onclick="apmSutit()">Sūtīt uz e-pastu</button><button class="poga" id="apmPoga" onclick="apmTab === 'soc' ? ieladetSoc(true) : ieladetApm(true)">Atjaunot tagad</button></div></div>
+      <div class="tabs apmTabs" role="tablist"><button data-a="web" class="ak" role="tab" aria-selected="true">Mājaslapa</button><button data-a="soc" role="tab" aria-selected="false">Sociālie tīkli</button></div>
       <div class="zinja" id="apmZ"></div>
       <div id="apmSat" class="ielade">Ielādē…</div>
+      <div id="apmSoc" hidden></div>
     </section>
 
     <!-- AĢENTI -->
@@ -862,7 +875,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 let gjKods = '';
 try { gjKods = localStorage.getItem('gjKods') || ''; } catch (e) {}
 // lasīšanas funkcijas; jebkurš cits izsaukums skaitās izmaiņa (rakstiNr), lai fona atjaunošana nepārraksta tikko atzīmēto
-const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjRezervacijas', 'gjRekviziti', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
+const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjRezervacijas', 'gjRekviziti', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjSoc', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
 // rakstiGaida: cik izmaiņu vēl saglabājas; rakstiBeidz: kad pēdējā saglabājās (savas izmaiņas nepārzīmē sarakstu)
 let rakstiNr = 0, rakstiGaida = 0, rakstiBeidz = 0;
 const run = (fn, ...a) => {
@@ -894,7 +907,7 @@ const forma = f => Object.fromEntries(new FormData(f).entries());
 let ielad = {}, kluss = false;
 
 /* navigācija */
-const IEL = {rekviziti: ieladetRekv, janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
+const IEL = {rekviziti: ieladetRekv, janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => apmTab === 'soc' ? ieladetSoc(false) : ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
 /* katrai sadaļai sava saite (#sadala): var nosūtīt, un pārlādējot paliek tajā pašā sadaļā;
    atvērtam pasākumam #sadala/atslēga (Pasākumi, Vadītājiem), logs atveras, kad dati ielādēti */
 const GAS_VEST = !!(window.google && google.script && google.script.history);
@@ -2241,6 +2254,71 @@ async function ieladetApm(atj) {
     $('#apmSat').className = 'apm'; $('#apmSat').innerHTML = a.html;
   } catch (x) { $('#apmSat').className = ''; $('#apmSat').innerHTML = `<p class="zinja kl">${esc(x.message)}</p>`; }
   finally { b.disabled = false; b.textContent = 'Atjaunot tagad'; }
+}
+/* apmeklējums → sociālie tīkli */
+let apmTab = 'web', socDati = null;
+const SOC_IK = {
+  Instagram: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>',
+  Facebook: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-8h2.6l.4-3h-3V8.2c0-.9.3-1.5 1.6-1.5h1.6V4.1a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1V10H8.7v3h2.6v8"/></svg>',
+  TikTok: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.3 4.4 5 4.6"/></svg>'
+};
+const socN = n => n == null || n === '' ? '–' : Number(n).toLocaleString('lv-LV');
+function socIzm(tag, pirms, d) {
+  if (pirms == null) return '';
+  const x = tag - pirms, k = x > 0 ? 'aug' : x < 0 ? 'krit' : '';
+  return `<span class="${k}">${x > 0 ? '+' : ''}${socN(x)}</span> ${d}`;
+}
+document.querySelectorAll('.apmTabs button').forEach(b => b.onclick = () => {
+  apmTab = b.dataset.a;
+  document.querySelectorAll('.apmTabs button').forEach(x => { x.classList.toggle('ak', x === b); x.setAttribute('aria-selected', x === b); });
+  $('#apmSat').hidden = apmTab !== 'web'; $('#apmSoc').hidden = apmTab !== 'soc'; $('#apmSut').hidden = apmTab !== 'web';
+  if (apmTab === 'soc') ieladetSoc(false); else ieladetApm(false);
+});
+async function ieladetSoc(atj) {
+  const b = $('#apmPoga'); b.disabled = true;
+  if (atj || !socDati) { $('#apmSoc').className = 'ielade'; $('#apmSoc').textContent = atj ? 'Lasu Instagram un Facebook…' : 'Ielādē…'; }
+  try { socDati = await run('gjSoc', !!atj); socZimet(); }
+  catch (x) { $('#apmSoc').className = ''; $('#apmSoc').innerHTML = `<p class="zinja kl" style="display:block">${esc(x.message)}</p>`; }
+  finally { b.disabled = false; b.textContent = 'Atjaunot tagad'; }
+}
+function socZimet() {
+  const d = socDati, el = $('#apmSoc'); el.className = '';
+  $('#apmDat').textContent = d.pieslegts ? `Instagram${d.ig ? ' @' + d.ig : ''} un Facebook "${d.lapa}"` + (d.datums ? ` · pēdējās 28 dienas (${d.periods}) · savilkts ${d.datums}` : '') + '. Programma katru rītu 6:00 pati saglabā skaitļus, tāpēc laika gaitā redzams pieaugums.' : 'Instagram, Facebook un TikTok sekotāji un interakcijas.';
+  let h = '';
+  if (!d.pieslegts) h += LOMA.loma === 'toms' ? `<div class="karte" style="margin-bottom:16px"><h2 class="v3">Pieslēgt Instagram un Facebook</h2>
+    <p class="mazs" style="margin:0 0 14px">Vienreiz: Meta izstrādātāja lietotnes App ID, App Secret un piekļuves atslēga no Graph API Explorer (atļaujas pages_show_list, pages_read_engagement, read_insights, instagram_basic, instagram_manage_insights). Programma to apmaina pret atslēgu, kas nebeidzas.</p>
+    <form class="socForma" onsubmit="socPieslegt(event)"><label>App ID<input name="appId" required inputmode="numeric" autocomplete="off"></label><label>App Secret<input name="appSecret" type="password" required autocomplete="off"></label><label>Piekļuves atslēga<textarea name="token" required></textarea></label><div><button class="poga zala" id="socPiesl">Pieslēgt</button></div></form></div>`
+    : '<p class="zinja info" style="display:block">Instagram un Facebook vēl nav pieslēgti. To izdara Toms.</p>';
+  const tk = (d.tikli || []).slice(), tt = d.tiktok;
+  const karte = t => `<div class="karte"><div class="socGalva">${SOC_IK[t.tikls]}<h2 class="v3">${t.tikls}</h2><span class="mazs">${esc(t.konts || '')}</span></div>
+    <div class="etik">Sekotāji</div><div class="cip" style="margin-top:8px">${socN(t.sekotaji)}</div>
+    <div class="socIzm">${[socIzm(t.sekotaji, t.pirms7, '7 dienās'), socIzm(t.sekotaji, t.pirms30, '30 dienās')].filter(Boolean).join(' · ') || 'Pieaugums būs redzams pēc dažām dienām.'}</div>
+    <dl class="socRad">${[['Sasniegtie cilvēki', t.sasniedzamiba], ['Skatījumi', t.skatijumi], ['Interakcijas', t.interakcijas], t.iesaistiti != null ? ['Iesaistījušies konti', t.iesaistiti] : null, ['Profila apmeklējumi', t.profils], ['Jauni ieraksti', t.ieraksti]].filter(Boolean).map(([a, v]) => `<dt>${a}</dt><dd>${socN(v)}</dd>`).join('')}</dl>
+    <p class="mazs" style="margin:10px 0 0">Pēdējās 28 dienas</p></div>`;
+  const ttKarte = `<div class="karte"><div class="socGalva">${SOC_IK.TikTok}<h2 class="v3">TikTok</h2></div>
+    <div class="etik">Sekotāji</div><div class="cip" style="margin-top:8px">${tt ? socN(tt.sekotaji) : '–'}</div>
+    <div class="socIzm">${tt ? [socIzm(tt.sekotaji, tt.pirms30, '30 dienās'), 'ierakstīts ' + tt.datums.split('-').reverse().join('.')].filter(Boolean).join(' · ') : 'Vēl nav ierakstīts.'}</div>
+    <p class="mazs" style="margin:var(--s4) 0 0">TikTok vēl nav pieslēgts automātiski. Pagaidām ieraksti sekotāju skaitu ar roku (piem., reizi nedēļā).</p>
+    <form class="socTt" onsubmit="socTikTok(event)"><label>Sekotāji<input name="n" type="number" min="0" inputmode="numeric" required></label><button class="poga gaisa">Saglabāt</button></form></div>`;
+  h += `<div class="socTikli">${tk.map(karte).join('')}${ttKarte}</div>`;
+  if ((d.kludas || []).length) h += `<p class="zinja kl" style="display:block;margin-top:16px">${d.kludas.map(esc).join('<br>')}</p>`;
+  if ((d.ieraksti || []).length) h += `<div class="karte" style="margin-top:16px"><h2 class="v3">Populārākie ieraksti (28 dienas)</h2><ul class="socIer">${d.ieraksti.map(r => `<li>
+    <div class="bild" ${r.bilde ? `style="background-image:url('${esc(r.bilde)}')"` : ''}>${r.bilde ? '' : SOC_IK[r.tikls]}</div>
+    <div><div class="mazs">${r.tikls} · ${r.datums.split('-').reverse().join('.')}</div><p class="teksts">${r.saite ? `<a href="${esc(r.saite)}" target="_blank" rel="noopener">${esc(r.teksts || 'Ieraksts bez teksta')}</a>` : esc(r.teksts)}</p>
+    <div class="cipi"><span class="c">${socN(r.patik)} patīk</span><span class="c">${socN(r.komentari)} komentāri</span><span class="c">${socN(r.dalijas)} dalījās</span>${r.saglabati != null ? `<span class="c">${socN(r.saglabati)} saglabāja</span>` : ''}${r.sasniedzamiba ? `<span class="c">${socN(r.sasniedzamiba)} sasniegti</span>` : ''}</div></div></li>`).join('')}</ul></div>`;
+  else if (d.pieslegts && d.datums) h += '<p class="mazs" style="margin-top:16px">Pēdējās 28 dienās jaunu ierakstu nav.</p>';
+  else if (d.pieslegts) h += '<p class="mazs" style="margin-top:16px">Spied "Atjaunot tagad", lai savilktu pirmos datus.</p>';
+  el.innerHTML = h;
+}
+async function socPieslegt(e) {
+  e.preventDefault(); const f = e.target, b = $('#socPiesl'); b.disabled = true; b.textContent = 'Pieslēdzu…';
+  try { socDati = await run('gjSocPieslegt', {appId: f.appId.value, appSecret: f.appSecret.value, token: f.token.value}); socZimet(); zinja('#apmZ', 'Instagram un Facebook pieslēgti.'); }
+  catch (x) { zinja('#apmZ', esc(x.message), 'kl'); b.disabled = false; b.textContent = 'Pieslēgt'; }
+}
+async function socTikTok(e) {
+  e.preventDefault(); const f = e.target, b = f.querySelector('button'); b.disabled = true;
+  try { socDati = await run('gjSocTikTok', f.n.value); socZimet(); }
+  catch (x) { zinja('#apmZ', esc(x.message), 'kl'); b.disabled = false; }
 }
 async function apmSutit() {
   const b = $('#apmSut'); b.disabled = true; b.textContent = 'Sūtu…';
