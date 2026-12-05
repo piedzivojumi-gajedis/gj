@@ -2287,7 +2287,7 @@ function socZimet() {
   let h = '';
   if (!d.pieslegts) h += LOMA.loma === 'toms' ? `<div class="karte" style="margin-bottom:16px"><h2 class="v3">Pieslēgt Instagram un Facebook</h2>
     <p class="mazs" style="margin:0 0 14px">Vienreiz: Meta izstrādātāja lietotnes App ID, App Secret un piekļuves atslēga no Graph API Explorer (atļaujas pages_show_list, pages_read_engagement, read_insights, instagram_basic, instagram_manage_insights). Programma to apmaina pret atslēgu, kas nebeidzas.</p>
-    <form class="socForma" onsubmit="socPieslegt(event)"><label>App ID (jau ielikts, nemaini)<input name="appId" value="1722277716191734" pattern="\d+" title="Tikai cipari: 1722277716191734" required inputmode="numeric" autocomplete="off"></label><label>App Secret (32 burti un cipari no App settings → Basic)<input name="appSecret" type="password" pattern="[0-9a-fA-F]{32}" title="App Secret: 32 burti un cipari" required autocomplete="off"></label><label>Piekļuves atslēga (garā, sākas ar EAA…, no Graph API Explorer)<textarea name="token" required></textarea></label><div><button class="poga zala" id="socPiesl">Pieslēgt</button></div></form></div>`
+    <form class="socForma" onsubmit="socPieslegt(event)"><label>App ID (jau ielikts, nemaini)<input name="appId" value="1722277716191734" required inputmode="numeric" autocomplete="off"></label><label>App Secret (32 burti un cipari no App settings → Basic)<input name="appSecret" type="password" required autocomplete="off"></label><label>Piekļuves atslēga (garā, sākas ar EAA…, no Graph API Explorer)<textarea name="token" required></textarea></label><div><button class="poga zala" id="socPiesl">Pieslēgt</button></div></form></div>`
     : '<p class="zinja info" style="display:block">Instagram un Facebook vēl nav pieslēgti. To izdara Toms.</p>';
   const tk = (d.tikli || []).slice(), tt = d.tiktok;
   const karte = t => `<div class="karte"><div class="socGalva">${SOC_IK[t.tikls]}<h2 class="v3">${t.tikls}</h2><span class="mazs">${esc(t.konts || '')}</span></div>
@@ -2312,7 +2312,7 @@ function socZimet() {
 }
 async function socPieslegt(e) {
   e.preventDefault(); const f = e.target, b = $('#socPiesl'); b.disabled = true; b.textContent = 'Pieslēdzu…';
-  try { socDati = await run('gjSocPieslegt', {appId: f.appId.value, appSecret: f.appSecret.value, token: f.token.value}); socZimet(); zinja('#apmZ', 'Instagram un Facebook pieslēgti.'); }
+  try { socDati = await run('gjSocPieslegt', {appId: f.appId.value.replace(/\D/g, ''), appSecret: f.appSecret.value.replace(/\s/g, ''), token: f.token.value.replace(/\s/g, '')}); socZimet(); zinja('#apmZ', 'Instagram un Facebook pieslēgti.'); }
   catch (x) { zinja('#apmZ', esc(x.message), 'kl'); b.disabled = false; b.textContent = 'Pieslēgt'; }
 }
 async function socTikTok(e) {
