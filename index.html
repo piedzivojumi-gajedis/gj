@@ -2106,11 +2106,13 @@ const eiro = n => (+n || 0).toLocaleString('lv-LV', {minimumFractionDigits: 2, m
 const datLv = iso => iso ? iso.split('-').reverse().join('.') : '';
 const atvNos = slug => ((atvDati.events || []).find(e => e.slug === slug) || {title: slug}).title;
 const vietas = n => n + (n % 10 === 1 && n % 100 !== 11 ? ' vieta' : ' vietas');
+/* kartes statuss: ar dalībnieku pieteikta pasākumam → "pieteikta" līdz pasākuma dienai, pēc tam pati kļūst "izlietota" */
 function atvKartesSt(c) {
+  const sod = new Date().toLocaleDateString('sv-SE');
   if (c.cancelled) return ['anulēta', 'ne'];
-  if (c.used_event) return ['izmantota', ''];
+  if (c.used_event) { const e = (atvDati.events || []).find(x => x.slug === c.used_event); return e && e.date && e.date >= sod ? ['pieteikta', 'br'] : ['izlietota', 'iz']; }
   const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(c.valid_until || '');
-  return m && `${m[3]}-${m[2]}-${m[1]}` < new Date().toLocaleDateString('sv-SE') ? ['beigusies', 'ne'] : ['derīga', 'ok'];
+  return m && `${m[3]}-${m[2]}-${m[1]}` < sod ? ['beigusies', 'ne'] : ['derīga', 'ok'];
 }
 async function ieladetAtv() {
   try { await kesh('gjAtvertie', [], v => { atvDati = v; atvZimet(); }); }
@@ -2163,8 +2165,8 @@ function atvPasK(e) {
 }
 function atvKarHtml() {
   const c = atvDati.cards, st = c.map(atvKartesSt), sk = k => st.filter(x => x[0] === k).length;
-  return `<div class="rezgis r4" style="margin-bottom:var(--s4)">${[['Visas', c.length], ['Derīgas', sk('derīga')], ['Izmantotas', sk('izmantota')], ['Beigušās / anulētas', sk('beigusies') + sk('anulēta')]].map(([t, v]) => `<div class="karte"><div class="etik">${t}</div><div class="cip">${v}</div></div>`).join('')}</div>
-    <div class="karte"><div class="galva" style="margin:0 0 var(--s2)"><div><h2 class="v3">Dāvanu kartes</h2><p class="mazs" style="margin:0">Nākamais kods: ${esc(atvDati.next || '')}</p></div><input id="atvMekl" type="search" placeholder="Meklēt kodu vai vārdu" aria-label="Meklēt dāvanu karti" class="atvMeklL"></div><div id="atvKSar">${atvKarRindas()}</div></div>`;
+  return `<div class="rezgis r4" style="margin-bottom:var(--s4)">${[['Derīgas', sk('derīga')], ['Pieteiktas pasākumam', sk('pieteikta')], ['Izlietotas', sk('izlietota')], ['Beigušās / anulētas', sk('beigusies') + sk('anulēta')]].map(([t, v]) => `<div class="karte"><div class="etik">${t}</div><div class="cip">${v}</div></div>`).join('')}</div>
+    <div class="karte"><div class="galva" style="margin:0 0 var(--s2)"><div><h2 class="v3">Dāvanu kartes</h2><p class="mazs" style="margin:0">Kopā ${c.length} · nākamais kods: ${esc(atvDati.next || '')}</p></div><input id="atvMekl" type="search" placeholder="Meklēt kodu vai vārdu" aria-label="Meklēt dāvanu karti" class="atvMeklL"></div><div id="atvKSar">${atvKarRindas()}</div></div>`;
 }
 function atvKarRindas() {
   const m = atvMekl.trim().toLowerCase();
@@ -2172,10 +2174,11 @@ function atvKarRindas() {
   if (!c.length) return `<p class="mazs" style="margin:var(--s3) 0">${m ? 'Nekas nav atrasts.' : 'Vēl nav nevienas dāvanu kartes.'}</p>`;
   return c.map(x => {
     const [s, k] = atvKartesSt(x);
-    const izm = !!x.used_event, kur = izm ? (x.used_event !== '-' ? atvNos(x.used_event) + ': ' : 'Izmantota: ') + (x.used_name || '') : '';
-    return `<div class="atvR atvK${izm || k === 'ne' ? ' izm' : ''}"><div class="tx"><b class="atvKodsM">${esc(x.code)} <span class="mazs">${x.persons === 2 ? 'divām personām' : 'vienai personai'}</span></b>${x.name || x.email ? `<span class="mazs">${[x.name, x.email].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
-      <span class="cipsi"><span class="c ${izm ? 'iz' : k}">${s}</span><span class="c">Derīga līdz ${esc(x.valid_until)}</span><span class="c">${x.source === 'manual' ? 'Izveidota ar roku' : 'Nopirkta'} ${esc(x.issued)}</span>${x.amount ? `<span class="c">${eiro(x.amount)}</span>` : ''}${izm ? `<span class="c iz">${esc(kur)}</span>` : ''}</span>${x.note ? `<span class="mazs">${esc(x.note)}</span>` : ''}</div>
-      <div class="rinda"><button type="button" class="poga gaisa maza" data-pdf="${esc(x.code)}">${IK_LEJ}<span class="ikT">PDF</span></button>${!izm && !x.cancelled ? `<button type="button" class="poga gaisa maza" data-izm="${esc(x.code)}">Atzīmēt kā izmantotu</button>` : ''}${izm && !x.used_person ? `<button type="button" class="poga gaisa maza" data-neizm="${esc(x.code)}">Nav izmantota</button>` : ''}${izm ? '' : `<button type="button" class="poga gaisa maza" data-anul="${esc(x.code)}" data-v="${x.cancelled ? '' : '1'}">${x.cancelled ? 'Atjaunot' : 'Anulēt'}</button>`}</div></div>`;
+    const izm = !!x.used_event, ev = izm && atvDati.events.find(e => e.slug === x.used_event);
+    const kur = izm ? (s === 'pieteikta' ? 'Pieteikta: ' : 'Izlietota: ') + (x.used_event !== '-' ? atvNos(x.used_event) + (ev && ev.date ? ' (' + datLv(ev.date) + ')' : '') + (x.used_name ? ', ' : '') : '') + (x.used_name || '') : '';
+    return `<div class="atvR atvK${s === 'izlietota' || k === 'ne' ? ' izm' : ''}"><div class="tx"><b class="atvKodsM">${esc(x.code)} <span class="mazs">${x.persons === 2 ? 'divām personām' : 'vienai personai'}</span></b>${x.name || x.email ? `<span class="mazs">${[x.name, x.email].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
+      <span class="cipsi"><span class="c ${k}">${s}</span><span class="c">Derīga līdz ${esc(x.valid_until)}</span><span class="c">${x.source === 'manual' ? 'Izveidota ar roku' : 'Nopirkta'} ${esc(x.issued)}</span>${x.amount ? `<span class="c">${eiro(x.amount)}</span>` : ''}${izm ? `<span class="c ${k}">${esc(kur)}</span>` : ''}</span>${x.note ? `<span class="mazs">${esc(x.note)}</span>` : ''}</div>
+      <div class="rinda"><button type="button" class="poga gaisa maza" data-pdf="${esc(x.code)}">${IK_LEJ}<span class="ikT">PDF</span></button>${s === 'derīga' ? `<button type="button" class="poga zala maza" data-piet="${esc(x.code)}">Pieteikt pasākumam</button><button type="button" class="poga gaisa maza" data-izm="${esc(x.code)}">Atzīmēt kā izlietotu</button>` : ''}${izm && !x.used_person ? `<button type="button" class="poga gaisa maza" data-neizm="${esc(x.code)}">Nav izlietota</button>` : ''}${izm ? '' : `<button type="button" class="poga gaisa maza" data-anul="${esc(x.code)}" data-v="${x.cancelled ? '' : '1'}">${x.cancelled ? 'Atjaunot' : 'Anulēt'}</button>`}</div></div>`;
   }).join('');
 }
 function atvLejup(b64, nos) {
@@ -2193,6 +2196,7 @@ $('#atvSar').addEventListener('click', async e => {
   else if (D.dz) { const p = atvDati.people.find(x => x.id === D.dz) || {}; if (await atvApst('Izņemt dalībnieku?', `Vai tiešām izņemt <b>${esc(p.name || 'dalībnieku')}</b> no pasākuma "${esc(atvNos(p.event))}" saraksta?${p.card ? ` Dāvanu karte ${esc(p.card)} atkal būs derīga.` : ''}`, 'Jā, izņemt')) await darit('gjAtvDarbiba', 'dalibnieks_dzest', {id: D.dz}); }
   else if (D.anul) { if (!D.v || await atvApst('Anulēt dāvanu karti?', `Vai tiešām anulēt karti <b>${esc(D.anul)}</b>? To vairs nevarēs izmantot (vēlāk var atjaunot).`, 'Jā, anulēt')) await darit('gjAtvDarbiba', 'karte_anulet', {code: D.anul, cancelled: !!D.v}); }
   else if (D.izm) atvIzmForma(D.izm);
+  else if (D.piet) atvDalForma(null, D.piet);
   else if (D.neizm) await darit('gjAtvDarbiba', 'karte_izmantota', {code: D.neizm, used: false});
   else if (D.pievpas) await darit('gjAtvPievienotPasakumos', D.pievpas);
   else if (D.pdf) { b.disabled = true; try { const r = await run('gjAtvDarbiba', 'karte_pdf', {code: D.pdf}); atvLejup(r.r.pdf, `Gajedis-davanu-karte-${r.r.code}.pdf`); } catch (x) { atvKluda(x); } b.disabled = false; }
@@ -2230,10 +2234,10 @@ function atvApst(virs, teksts, jaT) {
 }
 function atvIzmForma(code) {
   const ev = atvDati.events.slice().sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
-  const [m, aizv] = atvLogs('Atzīmēt kā izmantotu', `<form class="atvF"><p class="mazs" style="margin:0 0 var(--s3)">Karte <b>${esc(code)}</b> kļūs "izmantota" un vairs nebūs derīga. Ja cilvēks jāpieliek arī dalībnieku sarakstam, labāk izmanto "+ Dalībnieks" ar šo kodu.</p><div class="lauki">
+  const [m, aizv] = atvLogs('Atzīmēt kā izlietotu', `<form class="atvF"><p class="mazs" style="margin:0 0 var(--s3)">Karte <b>${esc(code)}</b> kļūs "izlietota" un vairs nebūs derīga. Ja cilvēks nāks uz pasākumu, labāk spied "Pieteikt pasākumam": tad viņš būs arī dalībnieku sarakstā.</p><div class="lauki">
     <label>Pasākums<select name="event"><option value="">Nav norādīts</option>${ev.map(e => `<option value="${esc(e.slug)}">${esc(e.title)}${e.date ? ' (' + datLv(e.date) + ')' : ''}</option>`).join('')}</select></label>
     <label>Kas izmantoja<input name="name" autocomplete="off"></label></div>
-    <p class="zinja" data-z></p><div class="rinda" style="margin:var(--s3) 0 0"><button class="poga zala">Atzīmēt kā izmantotu</button></div></form>`);
+    <p class="zinja" data-z></p><div class="rinda" style="margin:var(--s3) 0 0"><button class="poga zala">Atzīmēt kā izlietotu</button></div></form>`);
   const f = m.querySelector('form');
   f.onsubmit = async e => {
     e.preventDefault(); const b = f.querySelector('button.zala'); b.disabled = true;
@@ -2241,24 +2245,27 @@ function atvIzmForma(code) {
     catch (x) { zinja(f.querySelector('[data-z]'), esc(x.message), 'kl'); b.disabled = false; }
   };
 }
-function atvDalForma(slug) {
+function atvDalForma(slug, karte) {
   if (!atvDati || !atvDati.pieslegts) return;
   const ev = atvDati.events.slice().sort((a, b) => (a.date || '9').localeCompare(b.date || '9')), sod = new Date().toLocaleDateString('sv-SE');
   if (!slug) slug = (ev.find(e => !e.date || e.date >= sod) || ev[0] || {}).slug;
-  const der = atvDati.cards.filter(c => atvKartesSt(c)[0] === 'derīga');
-  const [m, aizv] = atvLogs('Pievienot dalībnieku', `<form class="atvF"><div class="lauki">
+  const der = atvDati.cards.filter(c => atvKartesSt(c)[0] === 'derīga').sort((a, b) => a.code.localeCompare(b.code));
+  const [m, aizv] = atvLogs(karte ? 'Pieteikt ar dāvanu karti ' + esc(karte) : 'Pievienot dalībnieku', `<form class="atvF"><div class="lauki">
     <label class="pilns">Pasākums<select name="event" required>${ev.map(e => `<option value="${esc(e.slug)}"${e.slug === slug ? ' selected' : ''}>${esc(e.title)}${e.date ? ' (' + datLv(e.date) + ')' : ''}</option>`).join('')}</select></label>
     <label>Vārds, uzvārds<input name="name" required autocomplete="off"></label>
     <label>Vietu skaits<input name="qty" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
     <label>E-pasts<input name="email" type="email" autocomplete="off"></label>
     <label>Telefons<input name="phone" type="tel" autocomplete="off"></label>
     <label class="pilns">Ēšanas ierobežojumi<input name="diet" placeholder="piem. veģetārietis, bez glutēna"></label>
-    <label>Dāvanu kartes kods (ja ir)<input name="card" list="atvKodi" placeholder="G1001S" autocomplete="off"><datalist id="atvKodi">${der.map(c => `<option value="${esc(c.code)}">${esc(c.name || '')}</option>`).join('')}</datalist></label>
+    <label>Dāvanu karte<select name="card"><option value="">Bez dāvanu kartes</option>${der.map(c => `<option value="${esc(c.code)}" data-p="${c.persons}"${c.code === karte ? ' selected' : ''}>${esc(c.code)} · ${c.persons === 2 ? '2 personām' : '1 personai'}${c.name ? ' · ' + esc(c.name) : ''}</option>`).join('')}</select></label>
     <label>Samaksāts €<input name="amount" inputmode="decimal" placeholder="0"></label>
     <label class="pilns">Piezīme<textarea name="note" rows="2"></textarea></label>
     <label class="pilns atvCb"><input type="checkbox" name="send">Nosūtīt apstiprinājumu uz e-pastu (kā pēc biļetes pirkuma)</label></div>
     <p class="zinja" data-z></p><div class="rinda" style="margin:var(--s3) 0 0"><button class="poga zala">Pievienot sarakstam</button></div></form>`);
   const f = m.querySelector('form');
+  // izvēlēta karte: vietu skaits = kartes personas, vārds no pircēja (ja tukšs)
+  const kSel = () => { const o = f.card.selectedOptions[0], c = der.find(x => x.code === f.card.value); if (o && o.dataset.p) f.qty.value = o.dataset.p; if (c && c.name && !f.name.value) f.name.value = c.name; if (c && c.email && !f.email.value) f.email.value = c.email; };
+  f.card.onchange = kSel; if (karte) kSel();
   f.onsubmit = async e => {
     e.preventDefault(); const b = f.querySelector('button.zala'); b.disabled = true;
     try { const r = await run('gjAtvDarbiba', 'dalibnieks', Object.assign(forma(f), {send: f.send.checked})); atvDati = r.dati; atvTab = 'pas'; atvZimet(); aizv(); }
