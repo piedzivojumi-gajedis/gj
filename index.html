@@ -495,6 +495,29 @@ svg.liniju path.blav{opacity:.15}
 }
 @media (max-width:420px){ .r4{grid-template-columns:1fr 1fr;gap:10px}.r4 .karte{padding:var(--s3)}.cip{font-size:22px} .pasRut{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} .ielade:before{animation:griez 1.6s linear infinite!important} }
+/* atvērtie pasākumi un dāvanu kartes */
+.atvTabs{margin:-6px 0 var(--s4)}
+.atvEv{margin-bottom:var(--s4)}.atvEv>.galva{margin:0 0 var(--s2);align-items:flex-start;flex-wrap:nowrap}
+.atvSk{flex:none;font:700 30px var(--f-ui);line-height:1;font-variant-numeric:tabular-nums;text-align:right}.atvSk span{display:block;margin-top:4px;font:600 12px var(--f-ui);color:var(--pelēks)}
+.atvSaist{margin:var(--s2) 0}.atvSaist select{width:auto;max-width:100%;padding:6px var(--s3);font-size:13.5px}
+.atvSar{margin-top:var(--s2)}
+.atvR{display:grid;grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) auto;gap:var(--s3);align-items:start;padding:var(--s3) 0;border-top:1px solid var(--linija)}
+.atvR .tx{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.atvR .cipsi{margin-top:2px}
+.atvNr{font:700 15px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--pelēks);padding-top:2px;white-space:nowrap}
+.atvDiet{font-size:14px;min-width:0;overflow-wrap:anywhere}.atvDiet.ir{background:var(--dzeltens-gaiss);border-radius:var(--r-m);padding:var(--s2) var(--s3)}
+.atvEt{display:block;font:600 11.5px var(--f-ui);color:var(--c-zelts-9);margin-bottom:2px}
+.atvK{grid-template-columns:minmax(0,1fr) auto}.atvK .rinda{margin:0;flex-wrap:nowrap}.atvKodsM{font-size:16px}.atvKodsM .mazs{font-weight:500}
+.atvMeklL{width:min(260px,100%)}
+.atvPiesl{display:flex;gap:var(--s2);flex-wrap:wrap}.atvPiesl input{flex:1 1 220px;width:auto;min-width:0}
+.atvCb{flex-direction:row;align-items:center;gap:var(--s2);font:500 14px var(--f-teksts);color:var(--teksts);cursor:pointer}.atvCb input{flex:none;width:18px;height:18px;padding:0;margin:0;accent-color:var(--mezs)}
+.atvKods{font:700 34px var(--f-ui);letter-spacing:.03em;text-align:center;padding:var(--s4);background:var(--mezs-gaiss);color:var(--c-mezs-9);border-radius:var(--r-m);overflow-wrap:anywhere}
+.atvDros{box-shadow:inset 0 0 0 1px var(--ugunskurs);color:var(--c-uguns-9)}
+@media (max-width:640px){
+  .atvR{grid-template-columns:minmax(28px,auto) minmax(0,1fr) auto;gap:var(--s2) var(--s3)}.atvR .atvDiet{grid-column:2/3;grid-row:2}
+  .atvR [data-dz] .ikT{display:none}.atvR [data-dz]{min-width:40px;min-height:40px}
+  .atvK{grid-template-columns:minmax(0,1fr)}.atvK .rinda{flex-wrap:wrap}
+  .atvEv>.galva{flex-wrap:nowrap}.atvSk{font-size:26px}.atvMeklL{width:100%}
+}
 </style>
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta name="referrer" content="no-referrer">
@@ -516,6 +539,7 @@ svg.liniju path.blav{opacity:.15}
     <nav class="nav" id="nav">
       <button data-s="sakums" class="ak"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Sākums</button>
       <button data-s="pasakumi"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5 12 4l8.5 16.5"/><path d="M2 20.5h20"/><path d="m12 13.5-3 7"/><path d="m12 13.5 3 7"/></svg>Pasākumi</button>
+      <button data-s="atvertie"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="M14.5 5v2"/><path d="M14.5 11v2"/><path d="M14.5 17v2"/></svg>Atvērtie pasākumi</button>
       <button data-s="janoperk"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.7l2.4 11.6a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg>Jānopērk<span class="skaits" id="nJan" hidden></span></button>
       <button data-s="sagatavosanas"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 6.5 1.5 1.5 3-3"/><path d="m3.5 13.5 1.5 1.5 3-3"/><path d="M12 6.5h8.5"/><path d="M12 13.5h8.5"/><path d="M12 19.5h8.5"/><path d="M4 19.5h4"/></svg>Sagatavošanās</button>
       <button data-s="vaditajiem"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2z"/></svg>Vadītājiem</button>
@@ -606,6 +630,13 @@ svg.liniju path.blav{opacity:.15}
     </section>
 
     <!-- SAGATAVOŠANĀS -->
+    <!-- ATVĒRTIE PASĀKUMI UN DĀVANU KARTES (Toms, Markuss) -->
+    <section class="sad" id="s-atvertie">
+      <div class="galva"><div><h1>Atvērtie pasākumi</h1><p>Biļetes un dāvanu kartes no gajedis.lv: kas pieteicies, ēšanas ierobežojumi un kartes. Dalībnieku skaits pats ierakstās Pasākumos (kopija: tabula "AI_gajedis_programma dati", cilne Atvērtie pasākumi).</p></div><div class="rinda" style="margin:0" id="atvPogas" hidden><button class="poga gaisa" onclick="atvKarteForma()"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12"/><path d="M12 8v12.5"/><path d="M12 8C10.5 4.5 6.5 4.5 7 7c.3 1 2 1 5 1"/><path d="M12 8c1.5-3.5 5.5-3.5 5-1-.3 1-2 1-5 1"/></svg>Izveidot dāvanu karti</button><button class="poga zala" onclick="atvDalForma()">+ Dalībnieks</button></div></div>
+      <div class="tabs atvTabs" id="atvTabs" role="tablist" hidden><button data-a="pas" class="ak" role="tab" aria-selected="true">Pasākumi un dalībnieki</button><button data-a="kartes" role="tab" aria-selected="false">Dāvanu kartes</button></div>
+      <div id="atvSar" class="ielade">Ielādē…</div>
+    </section>
+
     <section class="sad" id="s-sagatavosanas">
       <div class="galva"><div><h1>Sagatavošanās</h1><p>Katram pasākumam savs saraksts, lai nekas nepaliek neizdarīts.</p></div><div class="rinda" style="margin:0"><a class="poga gaisa" id="sagSaite" target="_blank" hidden>Tabula ↗</a></div></div>
       <div class="sagRez">
@@ -875,7 +906,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 let gjKods = '';
 try { gjKods = localStorage.getItem('gjKods') || ''; } catch (e) {}
 // lasīšanas funkcijas; jebkurš cits izsaukums skaitās izmaiņa (rakstiNr), lai fona atjaunošana nepārraksta tikko atzīmēto
-const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjRezervacijas', 'gjRekviziti', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjSoc', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
+const LASA = new Set(['gjKasEsmu', 'gjVersija', 'gjSakums', 'gjPasakumuSaraksts', 'gjAtvertie', 'gjRezervacijas', 'gjRekviziti', 'gjSagatavosanas', 'gjCheklists', 'gjJanoperk', 'gjVaditajiem', 'gjFinanses', 'gjIzaugsme', 'gjRekini', 'gjSanemeji', 'gjKlientuBaze', 'gjCheklistaSablons', 'gjRekinaPdf', 'gjKopejasFinanses', 'gjEpastuSaraksts', 'gjVestules', 'gjMateriali', 'gjKopsavilkums', 'gjNoteikumi', 'gjSagataves', 'gjApmeklejums', 'gjSoc', 'gjAutomatika', 'gjBackupInfo', 'gjPiekluves']);
 // rakstiGaida: cik izmaiņu vēl saglabājas; rakstiBeidz: kad pēdējā saglabājās (savas izmaiņas nepārzīmē sarakstu)
 let rakstiNr = 0, rakstiGaida = 0, rakstiBeidz = 0;
 const run = (fn, ...a) => {
@@ -907,7 +938,7 @@ const forma = f => Object.fromEntries(new FormData(f).entries());
 let ielad = {}, kluss = false;
 
 /* navigācija */
-const IEL = {rekviziti: ieladetRekv, janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => apmTab === 'soc' ? ieladetSoc(false) : ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
+const IEL = {rekviziti: ieladetRekv, atvertie: ieladetAtv, janoperk: ieladetJan, finanses: ieladetFin, izaugsme: ieladetIz, pasakumi: ieladetPas, sagatavosanas: ieladetSag, vaditajiem: ieladetVad, rekini: ieladetRek, epasti: ieladetEp, marketings: ieladetMark, kopsavilkums: () => ieladetKops(false), apmeklejums: () => apmTab === 'soc' ? ieladetSoc(false) : ieladetApm(false), agenti: zimetKarti, sagataves: ieladetZin, noteikumi: ieladetNot, iestatijumi: ieladetIest};
 /* katrai sadaļai sava saite (#sadala): var nosūtīt, un pārlādējot paliek tajā pašā sadaļā;
    atvērtam pasākumam #sadala/atslēga (Pasākumi, Vadītājiem), logs atveras, kad dati ielādēti */
 const GAS_VEST = !!(window.google && google.script && google.script.history);
@@ -2061,6 +2092,169 @@ async function rekPdf(nr) {
     const a = d.querySelector('[data-lej]'); a.href = url; a.download = p.nos; a.hidden = false;
     const st = d.querySelector('[data-s]'); st.className = ''; st.innerHTML = `<iframe src="${url}" title="Rēķins ${esc(nr)}" class="pdfI"></iframe><p class="mazs" style="margin:8px 0 0">Ja PDF neparādās (telefonā), spied "Lejupielādēt".</p>`;
   } catch (x) { const st = d.querySelector('[data-s]'); st.className = 'zinja kl'; st.textContent = x.message; }
+}
+
+/* atvērtie pasākumi un dāvanu kartes: dati no gajedis.lv (spraudnis), dalībnieku skaits pats ierakstās Pasākumos */
+let atvDati = null, atvTab = 'pas', atvMekl = '';
+const IK_X = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>';
+const IK_DAV = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12"/><path d="M12 8v12.5"/><path d="M12 8C10.5 4.5 6.5 4.5 7 7c.3 1 2 1 5 1"/><path d="M12 8c1.5-3.5 5.5-3.5 5-1-.3 1-2 1-5 1"/></svg>';
+const IK_LEJ = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20.5h16"/></svg>';
+const eiro = n => (+n || 0).toLocaleString('lv-LV', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+const datLv = iso => iso ? iso.split('-').reverse().join('.') : '';
+const atvNos = slug => ((atvDati.events || []).find(e => e.slug === slug) || {title: slug}).title;
+const vietas = n => n + (n % 10 === 1 && n % 100 !== 11 ? ' vieta' : ' vietas');
+function atvKartesSt(c) {
+  if (c.cancelled) return ['anulēta', 'ne'];
+  if (c.used_event) return ['izmantota', ''];
+  const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(c.valid_until || '');
+  return m && `${m[3]}-${m[2]}-${m[1]}` < new Date().toLocaleDateString('sv-SE') ? ['beigusies', 'ne'] : ['derīga', 'ok'];
+}
+async function ieladetAtv() {
+  try { await kesh('gjAtvertie', [], v => { atvDati = v; atvZimet(); }); }
+  catch (x) { $('#atvPogas').hidden = $('#atvTabs').hidden = true; $('#atvSar').className = ''; $('#atvSar').innerHTML = `<p class="zinja kl" style="display:block">${esc(x.message)}</p>${atvPieslHtml()}`; atvPieslSiet(); }
+}
+const atvPieslHtml = () => `<div class="karte"><h2 class="v3">Pieslēgt mājaslapu</h2>
+  <p class="mazs" style="margin:0 0 var(--s3)">Biļetes un dāvanu kartes glabājas gajedis.lv. 1. WordPress jābūt spraudnim "Gājēdis dāvanu kartes" 1.2.0. 2. <a href="https://gajedis.lv/wp-admin/tools.php?page=gjdk" target="_blank" rel="noopener">WordPress → Rīki → Dāvanu kartes</a> nokopē atslēgu (sadaļa "AI Gājēdis programma"). 3. Ielīmē to šeit.</p>
+  <form id="fAtvPiesl" class="atvPiesl"><input name="k" placeholder="Atslēga" aria-label="Atslēga no WordPress" autocomplete="off" required><button class="poga zala">Pieslēgt</button></form><p class="zinja" id="atvPZ"></p></div>`;
+function atvPieslSiet() {
+  $('#fAtvPiesl').onsubmit = async e => {
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+    try { atvDati = await run('gjAtvPieslegt', e.target.k.value.trim()); atvZimet(); } catch (x) { zinja('#atvPZ', esc(x.message), 'kl'); b.disabled = false; }
+  };
+}
+function atvZimet() {
+  const d = atvDati, el = $('#atvSar'); el.className = '';
+  $('#atvPogas').hidden = $('#atvTabs').hidden = !d.pieslegts;
+  if (!d.pieslegts) { el.innerHTML = atvPieslHtml(); atvPieslSiet(); return; }
+  document.querySelectorAll('#atvTabs button').forEach(b => { b.classList.toggle('ak', b.dataset.a === atvTab); b.setAttribute('aria-selected', b.dataset.a === atvTab); });
+  if (atvTab === 'pas') el.innerHTML = atvPasHtml();
+  else { el.innerHTML = atvKarHtml(); const m = $('#atvMekl'); m.value = atvMekl; m.oninput = () => { atvMekl = m.value; $('#atvKSar').innerHTML = atvKarRindas(); }; }
+}
+function atvPasHtml() {
+  const sod = new Date().toLocaleDateString('sv-SE'), ev = atvDati.events.slice().sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
+  if (!ev.length) return '<div class="karte"><p class="mazs">Vēl nav neviena atvērtā pasākuma.</p></div>';
+  const nak = ev.filter(e => !e.date || e.date >= sod), bij = ev.filter(e => e.date && e.date < sod);
+  return nak.map(atvPasK).join('') + (bij.length ? `<p class="pasMen">Jau bijuši</p>${bij.map(atvPasK).join('')}` : '');
+}
+function atvPasK(e) {
+  const d = atvDati, ppl = d.people.filter(p => p.event === e.slug), q = p => +p.qty || 1, sum = a => a.reduce((s, p) => s + q(p), 0);
+  const n = sum(ppl), bil = sum(ppl.filter(p => p.source !== 'manual')), dk = ppl.filter(p => p.card).length, rok = sum(ppl.filter(p => p.source === 'manual' && !p.card)), diet = ppl.filter(p => p.diet).length;
+  const s = d.pas[e.slug], kand = (d.kand || {})[e.slug] || [], sl = esc(e.slug);
+  let nr = 0;
+  const rindas = ppl.map(p => {
+    const a = nr + 1; nr += q(p);
+    const avots = p.card ? `<span class="c ok">Dāvanu karte ${esc(p.card)}</span>` : p.source === 'manual' ? '<span class="c">Pievienots ar roku</span>' : `<span class="c">Biļete${p.amount ? ' ' + eiro(p.amount) : ''}</span>`;
+    return `<div class="atvR"><span class="atvNr">${a === nr ? a : a + '–' + nr}.</span>
+      <div class="tx"><b>${esc(p.name || 'Bez vārda')}</b>${p.email || p.phone ? `<span class="mazs">${[p.email, p.phone].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
+        <span class="cipsi">${q(p) > 1 ? `<span class="c">${vietas(q(p))}</span>` : ''}${avots}${p.time ? `<span class="c">${esc(p.time)}</span>` : ''}</span>${p.note ? `<span class="mazs">${esc(p.note)}</span>` : ''}</div>
+      <div class="atvDiet${p.diet ? ' ir' : ''}">${p.diet ? `<span class="atvEt">Ēšanas ierobežojumi</span>${esc(p.diet)}` : '<span class="mazs">Bez ēšanas ierobežojumiem</span>'}</div>
+      <button type="button" class="poga gaisa maza" data-dz="${esc(p.id)}" aria-label="Izņemt ${esc(p.name)} no saraksta">${IK_X}<span class="ikT">Izņemt</span></button></div>`;
+  }).join('');
+  const saite = s ? `<span class="c ok">Pasākumos: ${esc(s.datums)}, ${esc(s.klients)}</span>` : e.date ? '<span class="c ne">Vēl nav Pasākumos</span>' : '';
+  const saistit = !s && e.date ? `<div class="rinda atvSaist">${kand.length ? `<select data-saist="${sl}" aria-label="Saistīt ar pasākumu"><option value="">Saistīt ar esošu pasākumu…</option>${kand.map(k => `<option value="${esc(k.atslega)}">${esc(k.klients)}</option>`).join('')}</select>` : ''}<button type="button" class="poga gaisa maza" data-pievpas="${sl}">Pievienot Pasākumos</button></div>` : '';
+  return `<div class="karte atvEv"><div class="galva"><div style="min-width:0"><h2 class="v3">${esc(e.title)}</h2><p class="mazs" style="margin:0">${esc([e.when || datLv(e.date), e.where].filter(Boolean).join(' · '))}</p>
+      <div class="cipsi">${saite}<span class="c">${bil} ar biļeti</span><span class="c">${dk} ar dāvanu karti</span>${rok ? `<span class="c">${rok} pievienoti ar roku</span>` : ''}${diet ? `<span class="c br">${diet} ar ēšanas ierobežojumiem</span>` : ''}</div></div>
+      <div class="atvSk">${n}<span>${n === 1 ? 'dalībnieks' : 'dalībnieki'}</span></div></div>${saistit}
+    <div class="atvSar">${rindas || '<p class="mazs" style="margin:var(--s3) 0">Vēl neviens nav pieteicies.</p>'}</div>
+    <div class="rinda" style="margin:var(--s3) 0 0"><button type="button" class="poga zala maza" data-dal="${sl}">+ Pievienot dalībnieku</button>${ppl.length ? `<button type="button" class="poga gaisa maza" data-kop="${sl}">${IK_KOP}<span class="ikT">Kopēt sarakstu</span></button>` : ''}</div></div>`;
+}
+function atvKarHtml() {
+  const c = atvDati.cards, st = c.map(atvKartesSt), sk = k => st.filter(x => x[0] === k).length;
+  return `<div class="rezgis r4" style="margin-bottom:var(--s4)">${[['Visas', c.length], ['Derīgas', sk('derīga')], ['Izmantotas', sk('izmantota')], ['Beigušās / anulētas', sk('beigusies') + sk('anulēta')]].map(([t, v]) => `<div class="karte"><div class="etik">${t}</div><div class="cip">${v}</div></div>`).join('')}</div>
+    <div class="karte"><div class="galva" style="margin:0 0 var(--s2)"><div><h2 class="v3">Dāvanu kartes</h2><p class="mazs" style="margin:0">Nākamais kods: ${esc(atvDati.next || '')}</p></div><input id="atvMekl" type="search" placeholder="Meklēt kodu vai vārdu" aria-label="Meklēt dāvanu karti" class="atvMeklL"></div><div id="atvKSar">${atvKarRindas()}</div></div>`;
+}
+function atvKarRindas() {
+  const m = atvMekl.trim().toLowerCase();
+  const c = atvDati.cards.filter(x => !m || [x.code, x.name, x.email, x.used_name].join(' ').toLowerCase().includes(m)).sort((a, b) => b.ts - a.ts);
+  if (!c.length) return `<p class="mazs" style="margin:var(--s3) 0">${m ? 'Nekas nav atrasts.' : 'Vēl nav nevienas dāvanu kartes.'}</p>`;
+  return c.map(x => {
+    const [s, k] = atvKartesSt(x);
+    return `<div class="atvR atvK"><div class="tx"><b class="atvKodsM">${esc(x.code)} <span class="mazs">${x.persons === 2 ? 'divām personām' : 'vienai personai'}</span></b>${x.name || x.email ? `<span class="mazs">${[x.name, x.email].filter(Boolean).map(esc).join(' · ')}</span>` : ''}
+      <span class="cipsi"><span class="c ${k}">${s}</span><span class="c">Derīga līdz ${esc(x.valid_until)}</span><span class="c">${x.source === 'manual' ? 'Izveidota ar roku' : 'Nopirkta'} ${esc(x.issued)}</span>${x.amount ? `<span class="c">${eiro(x.amount)}</span>` : ''}${x.used_event ? `<span class="c">${esc(atvNos(x.used_event))}: ${esc(x.used_name)}</span>` : ''}</span>${x.note ? `<span class="mazs">${esc(x.note)}</span>` : ''}</div>
+      <div class="rinda"><button type="button" class="poga gaisa maza" data-pdf="${esc(x.code)}">${IK_LEJ}<span class="ikT">PDF</span></button>${x.used_event ? '' : `<button type="button" class="poga gaisa maza" data-anul="${esc(x.code)}" data-v="${x.cancelled ? '' : '1'}">${x.cancelled ? 'Atjaunot' : 'Anulēt'}</button>`}</div></div>`;
+  }).join('');
+}
+function atvLejup(b64, nos) {
+  const u = URL.createObjectURL(new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], {type: 'application/pdf'}));
+  const a = document.createElement('a'); a.href = u; a.download = nos; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+// pogas sarakstā (viens klausītājs visai sadaļai); dzēšana un anulēšana prasa otru klikšķi
+$('#atvSar').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const D = b.dataset, atkartot = t => { if (b.dataset.drosi) return false; b.dataset.drosi = '1'; b.innerHTML = t; b.classList.add('atvDros'); setTimeout(() => { if (b.isConnected) atvZimet(); }, 4000); return true; };
+  const darit = async (fn, ...a) => { b.disabled = true; try { const r = await run(fn, ...a); atvDati = r.dati || r; atvZimet(); return r; } catch (x) { b.disabled = false; atvKluda(x); } };
+  if (D.dal) atvDalForma(D.dal);
+  else if (D.kop) { let nr = 0; kopet(b, atvDati.people.filter(p => p.event === D.kop).map(p => { const a = nr + 1; nr += +p.qty || 1; return `${a === nr ? a : a + '–' + nr}. ${p.name}${p.qty > 1 ? ' (' + vietas(p.qty) + ')' : ''}${p.diet ? ' – ' + p.diet : ''}`; }).join('\n')); }
+  else if (D.dz) { if (!atkartot('Izņemt?')) await darit('gjAtvDarbiba', 'dalibnieks_dzest', {id: D.dz}); }
+  else if (D.anul) { if (!D.v || !atkartot('Anulēt?')) await darit('gjAtvDarbiba', 'karte_anulet', {code: D.anul, cancelled: !!D.v}); }
+  else if (D.pievpas) await darit('gjAtvPievienotPasakumos', D.pievpas);
+  else if (D.pdf) { b.disabled = true; try { const r = await run('gjAtvDarbiba', 'karte_pdf', {code: D.pdf}); atvLejup(r.r.pdf, `Gajedis-davanu-karte-${r.r.code}.pdf`); } catch (x) { atvKluda(x); } b.disabled = false; }
+});
+$('#atvSar').addEventListener('change', async e => {
+  const s = e.target.closest('[data-saist]'); if (!s || !s.value) return;
+  s.disabled = true;
+  try { atvDati = await run('gjAtvSaistit', s.dataset.saist, s.value); atvZimet(); } catch (x) { s.disabled = false; atvKluda(x); }
+});
+function atvKluda(x) {
+  let z = $('#atvKl'); if (!z) { z = document.createElement('p'); z.id = 'atvKl'; $('#atvSar').before(z); }
+  zinja(z, esc(x.message), 'kl');
+}
+document.querySelectorAll('#atvTabs button').forEach(b => b.onclick = () => { atvTab = b.dataset.a; if (atvDati) atvZimet(); });
+function atvLogs(virs, saturs) {
+  const d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = `<div class="karte plata" role="dialog" aria-modal="true" aria-labelledby="atvLV"><div class="galva" style="margin:0 0 var(--s3);flex-wrap:nowrap"><h2 id="atvLV" style="margin:0">${virs}</h2><div class="rinda" style="margin:0"><button type="button" class="poga gaisa maza" data-aizv aria-label="Aizvērt">${IK_X}</button></div></div><div data-sat>${saturs}</div></div>`;
+  document.body.append(d);
+  const aizv = () => d.remove();
+  d.querySelector('[data-aizv]').onclick = aizv; d.onclick = e => { if (e.target === d) aizv(); };
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') aizv(); });
+  setTimeout(() => (d.querySelector('[data-sat] input:not([type=checkbox]),[data-sat] select') || d.querySelector('[data-aizv]')).focus(), 30);
+  return [d, aizv];
+}
+function atvDalForma(slug) {
+  if (!atvDati || !atvDati.pieslegts) return;
+  const ev = atvDati.events.slice().sort((a, b) => (a.date || '9').localeCompare(b.date || '9')), sod = new Date().toLocaleDateString('sv-SE');
+  if (!slug) slug = (ev.find(e => !e.date || e.date >= sod) || ev[0] || {}).slug;
+  const der = atvDati.cards.filter(c => atvKartesSt(c)[0] === 'derīga');
+  const [m, aizv] = atvLogs('Pievienot dalībnieku', `<form class="atvF"><div class="lauki">
+    <label class="pilns">Pasākums<select name="event" required>${ev.map(e => `<option value="${esc(e.slug)}"${e.slug === slug ? ' selected' : ''}>${esc(e.title)}${e.date ? ' (' + datLv(e.date) + ')' : ''}</option>`).join('')}</select></label>
+    <label>Vārds, uzvārds<input name="name" required autocomplete="off"></label>
+    <label>Vietu skaits<input name="qty" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
+    <label>E-pasts<input name="email" type="email" autocomplete="off"></label>
+    <label>Telefons<input name="phone" type="tel" autocomplete="off"></label>
+    <label class="pilns">Ēšanas ierobežojumi<input name="diet" placeholder="piem. veģetārietis, bez glutēna"></label>
+    <label>Dāvanu kartes kods (ja ir)<input name="card" list="atvKodi" placeholder="G1001S" autocomplete="off"><datalist id="atvKodi">${der.map(c => `<option value="${esc(c.code)}">${esc(c.name || '')}</option>`).join('')}</datalist></label>
+    <label>Samaksāts €<input name="amount" inputmode="decimal" placeholder="0"></label>
+    <label class="pilns">Piezīme<textarea name="note" rows="2"></textarea></label>
+    <label class="pilns atvCb"><input type="checkbox" name="send">Nosūtīt apstiprinājumu uz e-pastu (kā pēc biļetes pirkuma)</label></div>
+    <p class="zinja" data-z></p><div class="rinda" style="margin:var(--s3) 0 0"><button class="poga zala">Pievienot sarakstam</button></div></form>`);
+  const f = m.querySelector('form');
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = f.querySelector('button.zala'); b.disabled = true;
+    try { const r = await run('gjAtvDarbiba', 'dalibnieks', Object.assign(forma(f), {send: f.send.checked})); atvDati = r.dati; atvTab = 'pas'; atvZimet(); aizv(); }
+    catch (x) { zinja(f.querySelector('[data-z]'), esc(x.message), 'kl'); b.disabled = false; }
+  };
+}
+function atvKarteForma() {
+  if (!atvDati || !atvDati.pieslegts) return;
+  const [m] = atvLogs('Izveidot dāvanu karti', `<form class="atvF"><p class="mazs" style="margin:0 0 var(--s3)">Karte saņems nākamo kodu (${esc(atvDati.next || '')}) un būs derīga 12 mēnešus.</p><div class="lauki">
+    <label>Personas<select name="persons"><option value="1">Vienai personai</option><option value="2">Divām personām</option></select></label>
+    <label>Summa €<input name="amount" inputmode="decimal" placeholder="0"></label>
+    <label>Pircēja vārds<input name="name" autocomplete="off"></label>
+    <label>E-pasts<input name="email" type="email" autocomplete="off"></label>
+    <label class="pilns">Piezīme<textarea name="note" rows="2" placeholder="piem. pārdota uz vietas, balva konkursā"></textarea></label>
+    <label class="pilns atvCb"><input type="checkbox" name="send">Nosūtīt karti (PDF) uz šo e-pastu</label></div>
+    <p class="zinja" data-z></p><div class="rinda" style="margin:var(--s3) 0 0"><button class="poga zala">${IK_DAV}Izveidot karti</button></div></form>`);
+  const f = m.querySelector('form');
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = f.querySelector('button.zala'); b.disabled = true;
+    try {
+      const r = await run('gjAtvDarbiba', 'karte', Object.assign(forma(f), {send: f.send.checked})); atvDati = r.dati; atvZimet();
+      const nos = `Gajedis-davanu-karte-${r.r.code}.pdf`;
+      m.querySelector('[data-sat]').innerHTML = `<div class="atvKods">${esc(r.r.code)}</div><p class="mazs" style="margin:var(--s3) 0">${r.r.sent ? 'Karte nosūtīta uz e-pastu.' : 'Karte izveidota. Lejupielādē PDF un nosūti vai izdrukā.'}</p><div class="rinda" style="margin:0"><button type="button" class="poga zala" data-lej>${IK_LEJ}Lejupielādēt PDF</button></div>`;
+      const l = m.querySelector('[data-lej]'); l.onclick = () => atvLejup(r.r.pdf, nos); l.focus();
+    } catch (x) { zinja(f.querySelector('[data-z]'), esc(x.message), 'kl'); b.disabled = false; }
+  };
 }
 
 /* e-pasti: iesūtne ar lasīts/nelasīts, sinhronizējas ar Gmail ik minūti */
